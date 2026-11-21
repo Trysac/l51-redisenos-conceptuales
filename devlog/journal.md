@@ -19,3 +19,12 @@
   text (review A1, S9). Copying tooling needs a "rename everything" pass, or the shared template.
 - Close: v1.0.0 tagged, repository kept private (owner's instruction); publication and deploy are
   needs-miguel.
+
+## 2026-11-21 (UI/UX audit)
+
+- Audit requested by the portfolio manager. The automated gates were already at their ceiling, but
+  the landing the Hub links to showed no redesign at all. Every case card now shows its before/after
+  pair. Header targets went to 44 px, case 3 moved to L55 v1.0.2 and all cases were re-measured.
+  Report: [ux-audit-2026-11-21.md](../docs/reviews/ux-audit-2026-11-21.md).
+- Slip: a full-page capture made the lazy-loaded desktop slider look empty. Checking it scrolled
+  into view showed it works, and the audit script now scrolls before capturing.

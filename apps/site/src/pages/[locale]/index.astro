@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Showcase from '../../layouts/Showcase.astro';
 import { asLocale, t } from '../../i18n/index.ts';
 import { caseAudits, cases } from '../../server/cases.ts';
@@ -7,15 +9,32 @@ export function getStaticPaths() {
   return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
 }
 const locale = asLocale(Astro.params.locale);
+const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.jpg', {
+  eager: true,
+});
+const shot = (slug: string, phase: 'before' | 'after') =>
+  shots[`/src/assets/screens/${slug}-${phase}-desktop.jpg`]?.default;
+
 const rows = cases().map((c) => {
   const a = caseAudits(c);
   const b = a.before.mobile?.composite.score ?? null;
   const af = a.after.mobile?.composite.score ?? null;
-  return { c, b, af };
+  const cut = (x: number | undefined, y: number | undefined) =>
+    x && y !== undefined ? Math.round((1 - y / x) * 100) : null;
+  return {
+    c,
+    b,
+    af,
+    lcpCut: cut(a.before.mobile?.vitals.lcp_ms, a.after.mobile?.vitals.lcp_ms),
+    weightCut: cut(a.before.mobile?.weight.total_kb, a.after.mobile?.weight.total_kb),
+  };
 });
 const jump = rows
   .filter((r) => r.b !== null && r.af !== null)
   .sort((x, y) => (y.af ?? 0) - (y.b ?? 0) - ((x.af ?? 0) - (x.b ?? 0)))[0];
+// Facts on the landing are read from the audit JSON like every other number (UX audit H1).
+const perfect = rows.filter((r) => r.af === 100).length;
+const maxOf = (k: 'lcpCut' | 'weightCut') => Math.max(...rows.map((r) => r[k] ?? 0));
 ---
 
 <Showcase
@@ -27,45 +46,94 @@ const jump = rows
 >
   <section class="hero">
     <h1>{t(locale, 'site.name')}</h1>
-    <p>{t(locale, 'site.tagline')}</p>
+    <p class="hero-lead">{t(locale, 'site.tagline')}</p>
     <p class="muted">{t(locale, 'home.lead')}</p>
+    <ul class="facts" aria-label={t(locale, 'home.facts')}>
+      <li data-testid="facts-perfect">
+        <strong>
+          {perfect}/{rows.length}
+        </strong>{' '}
+        {t(locale, 'home.factPerfect')}
+      </li>
+      <li data-testid="facts-lcp">
+        {t(locale, 'home.factLcp')} <strong>−{maxOf('lcpCut')} %</strong>
+      </li>
+      <li data-testid="facts-weight">
+        {t(locale, 'home.factWeight')} <strong>−{maxOf('weightCut')} %</strong>
+      </li>
+    </ul>
     {jump && (
-      <p class="badge" data-testid="largest-jump">
-        {t(locale, 'home.jump')}: {jump.c.business.name} · {jump.b} → {jump.af}
+      <p class="jump" data-testid="largest-jump">
+        {t(locale, 'home.jump')}: <strong>{jump.c.business.name}</strong> · {jump.b} → {jump.af}
       </p>
     )}
   </section>
   <section class="stack" aria-labelledby="cases-title">
     <h2 id="cases-title">{t(locale, 'home.cases')}</h2>
     <ul class="case-grid">
-      {rows.map(({ c, b, af }) => (
-        <li class="card">
-          <div class="card-body">
-            <h3 class="card-title">
-              <a href={`/${locale}/casos/${c.slug}/`}>{c.business.name}</a>
-            </h3>
-            <p class="muted small">
-              {c.business.sector[locale]} · {c.business.city}
-            </p>
-            <p>{c.summary[locale]}</p>
-            <p class="small muted">{t(locale, 'home.score')}</p>
-            {b !== null && af !== null ? (
-              <p
-                class="score-pair"
-                data-testid={`score-${c.slug}`}
-                data-before={String(b)}
-                data-after={String(af)}
-              >
-                <span class="before">{b}</span>
-                <span aria-hidden="true">→</span>
-                <span class="after">{af}</span>
-              </p>
-            ) : (
-              <p class="muted">{t(locale, 'case.pending')}</p>
+      {rows.map(({ c, b, af }) => {
+        const before = shot(c.slug, 'before');
+        const after = shot(c.slug, 'after');
+        return (
+          <li class="card case-card">
+            {before && after && (
+              <div class="case-shots">
+                <figure>
+                  <Image
+                    src={before}
+                    alt={`${c.business.name}: ${t(locale, 'home.shotBefore')}`}
+                    widths={[320, 640]}
+                    sizes="(min-width: 70rem) 180px, 45vw"
+                    format="avif"
+                  />
+                  <figcaption>{t(locale, 'case.before')}</figcaption>
+                </figure>
+                <figure>
+                  <Image
+                    src={after}
+                    alt={`${c.business.name}: ${t(locale, 'home.shotAfter')}`}
+                    widths={[320, 640]}
+                    sizes="(min-width: 70rem) 180px, 45vw"
+                    format="avif"
+                  />
+                  <figcaption>{t(locale, 'case.after')}</figcaption>
+                </figure>
+              </div>
             )}
-          </div>
-        </li>
-      ))}
+            <div class="card-body">
+              <h3 class="card-title">
+                <a href={`/${locale}/casos/${c.slug}/`}>{c.business.name}</a>
+              </h3>
+              <p class="muted small">
+                {c.business.sector[locale]} · {c.business.city}
+              </p>
+              <p>{c.summary[locale]}</p>
+              <div class="case-foot">
+                <div>
+                  <p class="small muted">{t(locale, 'home.score')}</p>
+                  {b !== null && af !== null ? (
+                    <p
+                      class="score-pair"
+                      data-testid={`score-${c.slug}`}
+                      data-before={String(b)}
+                      data-after={String(af)}
+                    >
+                      <span class="before">{b}</span>
+                      <span aria-hidden="true">→</span>
+                      <span class="after">{af}</span>
+                    </p>
+                  ) : (
+                    <p class="muted">{t(locale, 'case.pending')}</p>
+                  )}
+                </div>
+                <span class="case-cta" aria-hidden="true">
+                  {t(locale, 'home.see')} →
+                </span>
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   </section>
 </Showcase>

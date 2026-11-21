@@ -1,4 +1,4 @@
-# Sumaq Coffee Export — fictitious exporter, built with the L55 template v1.0.0 (ADR 0004).
+# Sumaq Coffee Export — fictitious exporter, built with the L55 template v1.0.2 (ADR 0004).
 name: Sumaq Coffee Export
 slug: sumaq
 order_prefix: SQ

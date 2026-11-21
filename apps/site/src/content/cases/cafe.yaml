@@ -27,8 +27,8 @@ decisions:
       es: Reutilizar la plantilla abierta reduce costo y tiempo de entrega.
       en: Reusing the open template cuts cost and delivery time.
     evidence:
-      es: El caso se construyó con L55 v1.0.0 sin copiar su código (ADR 0004).
-      en: The case was built with L55 v1.0.0 without copying its code (ADR 0004).
+      es: El caso se construyó con L55 v1.0.2 sin copiar su código (ADR 0004).
+      en: The case was built with L55 v1.0.2 without copying its code (ADR 0004).
   - title:
       es: Precios FOB por lote y cotización por WhatsApp
       en: FOB prices per lot and quotes over WhatsApp

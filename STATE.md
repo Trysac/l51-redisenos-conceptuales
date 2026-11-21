@@ -26,7 +26,7 @@ none
 | B1 | packages/audit + audit.v1 + scoring + PDF report | done | `pnpm test` |
 | B2 | Three "before" sites with 12 seeded defects | done | `pnpm audit:all` |
 | B3 | After sites: accounting studio (case 1) and trekking agency (case 2), ES/EN | done | `pnpm e2e` |
-| B4 | After site: coffee exporter on the L55 template v1.0.0 (case 3) | done | `pnpm build` |
+| B4 | After site: coffee exporter on the L55 template v1.0.2 (case 3) | done | `pnpm build` |
 | B5 | Showcase: index, case pages, before/after slider, methodology | done | `pnpm e2e` |
 | B6 | Improvement gates, evidence, docs, reviews, release v1.0.0 | done | `pnpm eval` |
 | DP | Docker phase (none needed) | done | `odd/tasks/docker-phase.md` |

@@ -83,7 +83,7 @@ void img;
               <li>
                 {t.days} {es ? (t.days === 1 ? 'día' : 'días') : t.days === 1 ? 'day' : 'days'}
               </li>
-              <li>{t.maxAltitude.toLocaleString(es ? 'es-PE' : 'en-US')} m</li>
+              <li>{es ? String(t.maxAltitude) : t.maxAltitude.toLocaleString('en-US')} m</li>
               <li>US$ {t.priceUsd}</li>
             </ul>
           </li>

@@ -2,7 +2,7 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/trekking/despues/es/",
   "device": "mobile",
-  "measured_at": "2026-11-21T07:15:59.735Z",
+  "measured_at": "2026-11-21T17:34:33.867Z",
   "tool": {
     "lighthouse": "13.6.0",
     "lighthouse_runs": 3,
@@ -16,13 +16,13 @@
     "seo": 100
   },
   "vitals": {
-    "lcp_ms": 1431,
-    "cls": 0.026,
+    "lcp_ms": 1430,
+    "cls": 0,
     "tbt_ms": 0,
     "fcp_ms": 754
   },
   "weight": {
-    "total_kb": 72.1,
+    "total_kb": 72.2,
     "requests": 12,
     "by_type": {
       "document": {

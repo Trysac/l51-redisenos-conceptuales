@@ -39,9 +39,11 @@ const release = {
   date: today,
   url: domain ? `https://redisenos-conceptuales.${domain}/` : null,
   screenshots: [
-    'apps/site/src/assets/screens/trekking-before-desktop.jpg',
-    'apps/site/src/assets/screens/trekking-after-desktop.jpg',
-    'apps/site/src/assets/screens/contable-after-mobile.jpg',
+    'docs/img/preview.png',
+    'docs/img/screenshots/case-trekking-desktop-dark.png',
+    'docs/img/screenshots/showcase-mobile-light.png',
+    'docs/img/screenshots/case-contable-mobile-dark.png',
+    'docs/img/screenshots/trekking-after-desktop.png',
   ],
   metrics,
   text: {

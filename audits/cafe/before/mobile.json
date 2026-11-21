@@ -2,7 +2,7 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/cafe/antes/",
   "device": "mobile",
-  "measured_at": "2026-11-21T07:16:52.229Z",
+  "measured_at": "2026-11-21T17:35:25.835Z",
   "tool": {
     "lighthouse": "13.6.0",
     "lighthouse_runs": 3,
@@ -16,13 +16,13 @@
     "seo": 92
   },
   "vitals": {
-    "lcp_ms": 9622,
+    "lcp_ms": 9619,
     "cls": 0,
-    "tbt_ms": 11,
-    "fcp_ms": 1583
+    "tbt_ms": 6,
+    "fcp_ms": 1575
   },
   "weight": {
-    "total_kb": 1677.3,
+    "total_kb": 1677.4,
     "requests": 6,
     "by_type": {
       "document": {

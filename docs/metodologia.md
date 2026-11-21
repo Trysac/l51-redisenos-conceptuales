@@ -1,7 +1,7 @@
 # Metodología
 
 1. **Construir** (`corepack pnpm build`): sitio de casos + sitios «después» de los casos 1 y 2 (Astro),
-   sitios «antes» (HTML de 2015 con 12 defectos sembrados, ADR 0001) y caso 3 con la plantilla L55 v1.0.0
+   sitios «antes» (HTML de 2015 con 12 defectos sembrados, ADR 0001) y caso 3 con la plantilla L55 v1.0.2
    (ADR 0004), todo en `dist/`.
 2. **Auditar** (`corepack pnpm audit:all`): sirve `dist/` en `127.0.0.1:25102` con gzip (como Cloudflare
    Pages) y corre `packages/audit` sobre la página de inicio de cada sitio, en móvil (Pixel 7, Slow 4G

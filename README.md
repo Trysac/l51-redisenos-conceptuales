@@ -6,7 +6,9 @@
 
 [Leer en español](README.es.md) · [License: MIT](LICENSE) · Demo: pending deploy ([docs/deploy.md](docs/deploy.md))
 
-<p><img src="apps/site/src/assets/screens/trekking-before-desktop.jpg" alt="Trekking agency home page before the redesign" width="49%"> <img src="apps/site/src/assets/screens/trekking-after-desktop.jpg" alt="Trekking agency home page after the redesign" width="49%"></p>
+<p><img src="docs/img/preview.png" alt="Showcase home: three redesigns with measured results and a before/after pair for each case" width="100%"></p>
+<p><img src="docs/img/screenshots/case-trekking-desktop-dark.png" alt="Trekking case page in dark theme with phone and desktop before/after sliders" width="49%"> <img src="docs/img/screenshots/trekking-after-desktop.png" alt="The trekking agency's site after the redesign" width="49%"></p>
+<p><img src="docs/img/screenshots/showcase-mobile-light.png" alt="Showcase home on a phone, light theme" width="24%"> <img src="docs/img/screenshots/case-contable-mobile-dark.png" alt="Accounting firm case on a phone, dark theme" width="24%"> <img src="apps/site/src/assets/screens/trekking-before-desktop.jpg" alt="Trekking agency home page before the redesign" width="49%"></p>
 
 ## Why it exists
 
@@ -19,9 +21,9 @@ difference and the code, so a small business or a recruiter can check the claim 
 
 | Case                     | Composite score | LCP                       | Transferred weight         | axe rules failed |
 | ------------------------ | --------------- | ------------------------- | -------------------------- | ---------------- |
-| Accounting firm, Lima    | 67 → 100        | 9,163 → 753 ms (+92 %)    | 1,604.3 → 58.8 KB (+96 %)  | 4 → 0            |
-| Trekking agency, Cusco   | 54 → 100        | 78,319 → 1,431 ms (+98 %) | 13,582.7 → 72.1 KB (+99 %) | 2 → 0            |
-| Coffee exporter (on L55) | 69 → 100        | 9,622 → 754 ms (+92 %)    | 1,677.3 → 93.4 KB (+94 %)  | 1 → 0            |
+| Accounting firm, Lima    | 67 → 100        | 9,162 → 754 ms (+92 %)    | 1,604.4 → 58.8 KB (+96 %)  | 4 → 0            |
+| Trekking agency, Cusco   | 54 → 100        | 78,314 → 1,430 ms (+98 %) | 13,582.8 → 72.2 KB (+99 %) | 2 → 0            |
+| Coffee exporter (on L55) | 69 → 100        | 9,619 → 755 ms (+92 %)    | 1,677.4 → 96.2 KB (+94 %)  | 1 → 0            |
 
 <!-- /figures:en -->
 
@@ -40,7 +42,7 @@ Desktop figures and every other metric are on each case page.
 - **"After" sites** — case 1 and 2 in one Astro 7 app with their own identity, ES/EN, strict hashed
   CSP, JSON-LD (`AccountingService`, `TravelAgency`, `TouristTrip`, `FAQPage`); forms open WhatsApp or
   `mailto:` only. Case 3 is built from the [L55 template](https://github.com/Trysac/l55-tienda-estatica-latam)
-  at `v1.0.0` with the exporter's content ([ADR 0004](docs/adr/0004-case-3-on-l55.md)).
+  at `v1.0.2` with the exporter's content ([ADR 0004](docs/adr/0004-case-3-on-l55.md)).
 - **Showcase** — index, case pages with an accessible before/after slider (`role="slider"`, keyboard),
   metrics tables computed from the JSON ([ADR 0002](docs/adr/0002-numeros-desde-json.md)), methodology.
 

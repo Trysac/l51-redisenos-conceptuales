@@ -9,12 +9,12 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 9163,
-          "after": 753,
+          "before": 9162,
+          "after": 754,
           "improvement_pct": 92
         },
         "weight_kb": {
-          "before": 1604.3,
+          "before": 1604.4,
           "after": 58.8,
           "improvement_pct": 96
         },
@@ -32,21 +32,21 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:14:12.064Z"
+        "measured_at": "2026-11-21T17:32:50.494Z"
       },
       "desktop": {
         "composite": {
-          "before": 72,
+          "before": 71,
           "after": 100
         },
         "lcp_ms": {
-          "before": 1573,
-          "after": 326,
-          "improvement_pct": 79
+          "before": 1613,
+          "after": 325,
+          "improvement_pct": 80
         },
         "weight_kb": {
-          "before": 1604.3,
-          "after": 57.8,
+          "before": 1604.4,
+          "after": 57.9,
           "improvement_pct": 96
         },
         "requests": {
@@ -63,7 +63,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:14:40.369Z"
+        "measured_at": "2026-11-21T17:33:16.265Z"
       }
     },
     "trekking": {
@@ -73,13 +73,13 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 78319,
-          "after": 1431,
+          "before": 78314,
+          "after": 1430,
           "improvement_pct": 98
         },
         "weight_kb": {
-          "before": 13582.7,
-          "after": 72.1,
+          "before": 13582.8,
+          "after": 72.2,
           "improvement_pct": 99
         },
         "requests": {
@@ -96,7 +96,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:15:59.735Z"
+        "measured_at": "2026-11-21T17:34:33.867Z"
       },
       "desktop": {
         "composite": {
@@ -104,12 +104,12 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 7952,
+          "before": 7951,
           "after": 365,
           "improvement_pct": 95
         },
         "weight_kb": {
-          "before": 13582.7,
+          "before": 13582.8,
           "after": 73.4,
           "improvement_pct": 99
         },
@@ -127,7 +127,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:16:26.009Z"
+        "measured_at": "2026-11-21T17:34:59.925Z"
       }
     },
     "cafe": {
@@ -137,13 +137,13 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 9622,
-          "after": 754,
+          "before": 9619,
+          "after": 755,
           "improvement_pct": 92
         },
         "weight_kb": {
-          "before": 1677.3,
-          "after": 93.4,
+          "before": 1677.4,
+          "after": 96.2,
           "improvement_pct": 94
         },
         "requests": {
@@ -160,7 +160,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:17:45.106Z"
+        "measured_at": "2026-11-21T17:36:16.797Z"
       },
       "desktop": {
         "composite": {
@@ -168,13 +168,13 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 1662,
-          "after": 424,
-          "improvement_pct": 74
+          "before": 1660,
+          "after": 380,
+          "improvement_pct": 77
         },
         "weight_kb": {
-          "before": 1677.3,
-          "after": 93.4,
+          "before": 1677.4,
+          "after": 92.6,
           "improvement_pct": 94
         },
         "requests": {
@@ -191,15 +191,15 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T07:18:12.794Z"
+        "measured_at": "2026-11-21T17:36:42.602Z"
       }
     }
   },
   "build_seconds": {
     "assets": 0.3,
-    "site": 4.3,
-    "before": 1.2,
-    "cafe": 7
+    "site": 3.8,
+    "before": 1.1,
+    "cafe": 5.5
   },
   "tests": {
     "unit": 127,

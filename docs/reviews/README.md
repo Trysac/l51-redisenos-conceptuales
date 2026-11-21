@@ -6,6 +6,8 @@ commit `464a3aa` on 2026-11-21 (protocol §5 and §9.5). Reports: [code](code-re
 either fixed (with a test or a ci step where it is checkable) or justified. All audits were
 re-measured after the fixes (3 Lighthouse runs per page, median).
 
+A UI/UX audit followed on the same day, after v1.0.0: [ux-audit-2026-11-21.md](ux-audit-2026-11-21.md) (1 high, 8 medium, 5 low; all fixed in v1.0.1).
+
 ## Code (1 high, 5 medium, 7 low)
 
 | ID  | Sev.   | Resolution                                                                                                                                                                                                                                           |

@@ -68,7 +68,7 @@ void img;
               </li>
               <li>
                 {es ? 'Altura máx.' : 'Max altitude'}{' '}
-                {t.maxAltitude.toLocaleString(es ? 'es-PE' : 'en-US')} m
+                {es ? String(t.maxAltitude) : t.maxAltitude.toLocaleString('en-US')} m
               </li>
               <li>
                 {es
