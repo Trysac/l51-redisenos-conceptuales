@@ -8,9 +8,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } fro
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 
-const L55_TAG = 'v1.0.0';
+const L55_TAG = 'v1.0.2';
 /** Tags can move; the build refuses any other commit (review S1). */
-const L55_COMMIT = '38fde9573df02d25a965e80f8f375942c7b9a645';
+const L55_COMMIT = 'fbdfc8babbeb731ffff990f3dd0d2c85839c7bfd';
 const L55_REPO = 'https://github.com/Trysac/l55-tienda-estatica-latam.git';
 const root = process.cwd();
 const clone = join(root, '.cache', 'l55');

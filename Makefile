@@ -21,7 +21,7 @@ install: ## Install dependencies (pnpm downloads Node 24 for this project only)
 dev: ## Showcase dev server on http://127.0.0.1:25100
 	$(PNPM) dev
 
-build: ## Whole showcase into dist/: assets, Astro site, before sites, case 3 on L55 v1.0.0
+build: ## Whole showcase into dist/: assets, Astro site, before sites, case 3 on L55 v1.0.2
 	$(PNPM) build
 
 audit: ## Re-measure every before/after site (3 Lighthouse runs, median) into audits/ and PDFs
