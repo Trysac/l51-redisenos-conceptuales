@@ -1,0 +1,74 @@
+[
+  {
+    "id": "D1",
+    "case": "contable",
+    "defect": "No mobile viewport",
+    "check": "seo.viewport == false"
+  },
+  {
+    "id": "D2",
+    "case": "contable",
+    "defect": "Insecure http:// subresource (mixed content on HTTPS)",
+    "check": "security.insecure_references > 0"
+  },
+  {
+    "id": "D3",
+    "case": "contable",
+    "defect": "Contact form fields without labels (and posting to a missing script)",
+    "check": "a11y rule 'label'"
+  },
+  {
+    "id": "D4",
+    "case": "contable",
+    "defect": "Low-contrast body text",
+    "check": "a11y rule 'color-contrast'"
+  },
+  {
+    "id": "D5",
+    "case": "trekking",
+    "defect": "Unoptimised photo gallery (about 12 MB)",
+    "check": "weight.by_type.image.kb > 5000"
+  },
+  {
+    "id": "D6",
+    "case": "trekking",
+    "defect": "Images without width/height",
+    "check": "images.without_dimensions > 0"
+  },
+  {
+    "id": "D7",
+    "case": "trekking",
+    "defect": "Images without alt text",
+    "check": "a11y.alt_missing > 0"
+  },
+  {
+    "id": "D8",
+    "case": "trekking",
+    "defect": "Spanish only, no hreflang",
+    "check": "seo.hreflang == 0"
+  },
+  {
+    "id": "D9",
+    "case": "cafe",
+    "defect": "Analytics and ads trackers (local stubs)",
+    "check": "privacy.trackers.length >= 2"
+  },
+  {
+    "id": "D10",
+    "case": "cafe",
+    "defect": "Tracking cookies without Secure, lasting up to 2 years",
+    "check": "privacy.insecure_cookies > 0"
+  },
+  {
+    "id": "D11",
+    "case": "cafe",
+    "defect": "No meta description and no structured data",
+    "check": "seo.description == false && seo.json_ld.blocks == 0"
+  },
+  {
+    "id": "D12",
+    "case": "cafe",
+    "defect": "Catalog images in legacy formats (PNG/GIF scans)",
+    "check": "images.legacy_format > 0"
+  }
+]

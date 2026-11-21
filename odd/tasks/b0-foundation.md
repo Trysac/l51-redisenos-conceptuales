@@ -12,5 +12,5 @@ Runner: `pnpm run ci`
 ## Tasks
 | ID | Task | Specs | Route | Status | Commit |
 |---|---|---|---|---|---|
-| T1 | Create repo, identity, topics, copy L55 tooling | S1 | inline | pending | |
-| T2 | Task runner, hooks, devlog, report | S2 | inline | pending | |
+| T1 | Create repo, identity, topics, copy L55 tooling | S1 | inline | done | 2ef229f |
+| T2 | Task runner, hooks, devlog, report | S2 | inline | done | 2ef229f |

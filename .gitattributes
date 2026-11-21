@@ -6,3 +6,4 @@ Makefile text eol=lf
 *.avif binary
 *.webp binary
 *.woff2 binary
+audits/**/*.pdf binary

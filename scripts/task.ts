@@ -32,7 +32,12 @@ const steps: Record<Target, Step[]> = {
     { name: 'tokens', cmd: 'node packages/tokens/build.ts --check' },
     {
       name: 'types',
-      cmd: 'astro sync && astro check --minimumSeverity warning && tsc -p tsconfig.scripts.json',
+      cmd: 'tsc -p tsconfig.scripts.json',
+    },
+    {
+      name: 'types-site',
+      cmd: 'astro sync --root apps/site && astro check --root apps/site --minimumSeverity warning',
+      requires: 'apps/site/astro.config.ts',
     },
     {
       name: 'unit',
@@ -40,23 +45,23 @@ const steps: Record<Target, Step[]> = {
     },
     {
       name: 'contracts',
-      cmd: 'node scripts/export-schemas.ts --check && node scripts/catalog-check.ts',
+      cmd: 'node scripts/export-schemas.ts --check',
     },
-    { name: 'build', cmd: 'node scripts/build-showcase.ts', requires: 'scripts/build-showcase.ts' },
-    { name: 'dist', cmd: 'node scripts/check-dist.ts', requires: 'scripts/check-dist.ts' },
-    { name: 'manifest', cmd: 'python -I scripts/validate-manifest.py' },
-    { name: 'deadcode', cmd: 'knip --no-progress', requires: 'scripts/check-dist.ts' },
+    { name: 'build', cmd: 'node scripts/build-all.ts', requires: 'scripts/build-all.ts' },
+    { name: 'dist', cmd: 'node scripts/check-dist.ts', requires: 'scripts/build-all.ts' },
+    { name: 'manifest', cmd: 'python -I scripts/validate-manifest.py', requires: 'portfolio.yaml' },
+    { name: 'deadcode', cmd: 'knip --no-progress', requires: 'apps/site/astro.config.ts' },
     { name: 'secrets', cmd: 'gitleaks git --no-banner --redact .' },
     ...(skipSecurity ? [] : [{ name: 'audit', cmd: 'pnpm audit --audit-level high --prod' }]),
     { name: 'eval-fast', cmd: 'node scripts/eval.ts --fast', requires: 'scripts/eval.ts' },
   ],
   e2e: [
-    { name: 'build', cmd: 'node scripts/build-showcase.ts --if-missing' },
+    { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
     { name: 'e2e', cmd: 'playwright test --workers=1 --reporter=list,json' },
   ],
   eval: [{ name: 'eval', cmd: 'node scripts/eval.ts' }],
   load: [
-    { name: 'build', cmd: 'node scripts/build-showcase.ts --if-missing' },
+    { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
     { name: 'lighthouse', cmd: 'node scripts/lighthouse.ts' },
   ],
 };

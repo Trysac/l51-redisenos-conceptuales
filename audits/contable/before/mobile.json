@@ -1,0 +1,132 @@
+{
+  "schema": "audit.v1",
+  "url": "http://127.0.0.1:25102/demos/contable/antes/",
+  "device": "mobile",
+  "measured_at": "2026-11-21T06:12:54.775Z",
+  "tool": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  },
+  "lighthouse": {
+    "performance": 75,
+    "accessibility": 72,
+    "best_practices": 96,
+    "seo": 100
+  },
+  "vitals": {
+    "lcp_ms": 9162,
+    "cls": 0,
+    "tbt_ms": 8,
+    "fcp_ms": 1345
+  },
+  "weight": {
+    "total_kb": 1600.7,
+    "requests": 5,
+    "by_type": {
+      "document": {
+        "kb": 1.5,
+        "requests": 1
+      },
+      "script": {
+        "kb": 85.8,
+        "requests": 1
+      },
+      "stylesheet": {
+        "kb": 0,
+        "requests": 0
+      },
+      "image": {
+        "kb": 1513,
+        "requests": 2
+      },
+      "font": {
+        "kb": 0,
+        "requests": 0
+      },
+      "media": {
+        "kb": 0,
+        "requests": 0
+      },
+      "other": {
+        "kb": 0.3,
+        "requests": 1
+      }
+    }
+  },
+  "images": {
+    "count": 2,
+    "without_dimensions": 0,
+    "legacy_format": 0,
+    "largest_kb": 1513
+  },
+  "a11y": {
+    "violations": {
+      "critical": 1,
+      "serious": 3,
+      "moderate": 0,
+      "minor": 0
+    },
+    "rules": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 3
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "nodes": 2
+      },
+      {
+        "id": "marquee",
+        "impact": "serious",
+        "nodes": 1
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "nodes": 3
+      }
+    ],
+    "alt_missing": 0,
+    "alt_generic": 0
+  },
+  "privacy": {
+    "trackers": [],
+    "cookies": [],
+    "insecure_cookies": 0
+  },
+  "seo": {
+    "title": true,
+    "description": true,
+    "viewport": false,
+    "lang": true,
+    "hreflang": 0,
+    "json_ld": {
+      "blocks": 0,
+      "valid": false,
+      "types": []
+    },
+    "sitemap": false,
+    "llms_txt": false
+  },
+  "security": {
+    "csp": false,
+    "insecure_references": 1,
+    "external_hosts": [
+      "http://127.0.0.1:9"
+    ]
+  },
+  "composite": {
+    "score": 69,
+    "parts": {
+      "performance": 75,
+      "accessibility": 45,
+      "weight": 86,
+      "seo": 63,
+      "privacy": 75,
+      "best_practices": 96
+    }
+  }
+}

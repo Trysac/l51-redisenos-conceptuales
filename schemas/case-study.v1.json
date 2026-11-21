@@ -1,0 +1,346 @@
+{
+  "$id": "https://github.com/Trysac/l51-redisenos-conceptuales/schemas/case-study.v1.json",
+  "title": "case-study.v1",
+  "description": "One redesign case (sheet §4); numbers are read from the referenced audit.json files.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "case-study.v1"
+    },
+    "slug": {
+      "type": "string",
+      "enum": [
+        "contable",
+        "trekking",
+        "cafe"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "business": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sector": {
+          "type": "object",
+          "properties": {
+            "es": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "es",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fictional": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "name",
+        "sector",
+        "city",
+        "fictional"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "es",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "problem": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "es": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "es",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decisions": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "object",
+            "properties": {
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "es",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "why": {
+            "type": "object",
+            "properties": {
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "es",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "es",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "why",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "not_done": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "es": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "es",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "before": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "format": "starts_with",
+          "pattern": "^\\/demos\\/.*"
+        },
+        "audits": {
+          "type": "object",
+          "properties": {
+            "mobile": {
+              "type": "string",
+              "pattern": "^audits\\/[a-z0-9-]+\\/(before|after)\\/(mobile|desktop)\\.json$"
+            },
+            "desktop": {
+              "type": "string",
+              "pattern": "^audits\\/[a-z0-9-]+\\/(before|after)\\/(mobile|desktop)\\.json$"
+            }
+          },
+          "required": [
+            "mobile",
+            "desktop"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "audits"
+      ],
+      "additionalProperties": false
+    },
+    "after": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "format": "starts_with",
+          "pattern": "^\\/demos\\/.*"
+        },
+        "audits": {
+          "type": "object",
+          "properties": {
+            "mobile": {
+              "type": "string",
+              "pattern": "^audits\\/[a-z0-9-]+\\/(before|after)\\/(mobile|desktop)\\.json$"
+            },
+            "desktop": {
+              "type": "string",
+              "pattern": "^audits\\/[a-z0-9-]+\\/(before|after)\\/(mobile|desktop)\\.json$"
+            }
+          },
+          "required": [
+            "mobile",
+            "desktop"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "audits"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "minItems": 4,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "composite",
+          "lcp",
+          "cls",
+          "tbt",
+          "weight_kb",
+          "requests",
+          "a11y_violations",
+          "lighthouse_perf",
+          "lighthouse_a11y",
+          "lighthouse_seo"
+        ]
+      }
+    },
+    "screenshots": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ]
+          },
+          "alt": {
+            "type": "object",
+            "properties": {
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "es",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "before",
+          "after",
+          "device",
+          "alt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "slug",
+    "order",
+    "business",
+    "summary",
+    "problem",
+    "decisions",
+    "not_done",
+    "before",
+    "after",
+    "metrics",
+    "screenshots"
+  ],
+  "additionalProperties": false
+}
