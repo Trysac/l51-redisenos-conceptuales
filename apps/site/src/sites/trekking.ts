@@ -21,7 +21,7 @@ export const tours: Tour[] = [
     es: {
       name: 'Salkantay a Machu Picchu',
       summary:
-        'El paso de 4.600 m junto al nevado Salkantay, bosque de nubes y la llegada a Machu Picchu.',
+        'El paso de 4600 m junto al nevado Salkantay, bosque de nubes y la llegada a Machu Picchu.',
       alt: 'Montaña nevada sobre un valle verde al amanecer',
       itinerary: [
         'Cusco – Soraypampa y laguna Humantay',
