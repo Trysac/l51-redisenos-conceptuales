@@ -4,6 +4,8 @@
  *           both devices, improvement gate met for all after sites (runs in pnpm run ci)
  *   full    re-measures everything with pnpm audit:all, then writes evidence/metrics.json and
  *           evidence/<date>/ (per-case before/after, build times, tests)
+ *   --no-audit  same as full but from the committed audits (refreshes the test counts after an
+ *           e2e run without re-measuring)
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +18,7 @@ const fast = process.argv.includes('--fast');
 const SLUGS = ['contable', 'trekking', 'cafe'] as const;
 const DEVICES = ['mobile', 'desktop'] as const;
 
-if (!fast) {
+if (!fast && !process.argv.includes('--no-audit')) {
   const r = spawnSync('node scripts/audit-all.ts', { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }

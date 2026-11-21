@@ -197,13 +197,13 @@
   },
   "build_seconds": {
     "assets": 0.3,
-    "site": 4,
-    "before": 1.1,
-    "cafe": 6
+    "site": 4.3,
+    "before": 1.2,
+    "cafe": 7
   },
   "tests": {
-    "unit": 114,
-    "e2e": 56,
+    "unit": 127,
+    "e2e": 63,
     "coverage_lines_pct": 100
   },
   "seeded_defects": {

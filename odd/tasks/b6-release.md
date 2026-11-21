@@ -15,8 +15,8 @@ Runner: `pnpm run ci && pnpm e2e && pnpm eval`
 |---|---|---|---|---|---|
 | T1 | Improvement and integrity tests | S1 | inline | done | 2c423c2 |
 | T2 | README EN/ES and docs | S2 | inline | done | ba92175 |
-| T3 | Independent reviews | S3 | inline | pending | |
-| T4 | Release v1.0.0 (repository stays private) | S3 | inline | pending | |
+| T3 | Independent reviews | S3 | inline | done | c5b84bb |
+| T4 | Release v1.0.0 (repository stays private) | S3 | inline | done | v1.0.0 |
 | T5 | First deploy to Cloudflare Pages and the custom subdomain | S3 | user | needs-miguel (Cloudflare token, account ID and portfolio domain; then make deploy; checklist items 1-3) | |
 | T6 | Screen-reader pass per case (NVDA or TalkBack) | S1 | user | needs-miguel (checklist item 5) | |
 | T7 | Review texts, hierarchy, ADRs 0003-0006 and the business names | S2 | user | needs-miguel (checklist items 6-7) | |
