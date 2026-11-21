@@ -1,7 +1,7 @@
 # Before sites
 
 Objective: Three deliberately aged sites with 12 seeded, harmless defects that the audit must detect.
-Branch: `feat/before-sites`
+Branch: `main`
 Delivery: direct merge to main after local validation
 Runner: `pnpm audit:all`
 
@@ -12,5 +12,5 @@ Runner: `pnpm audit:all`
 ## Tasks
 | ID | Task | Specs | Route | Status | Commit |
 |---|---|---|---|---|---|
-| T1 | Accounting studio, trekking agency, coffee exporter before sites | S1 | inline | pending | |
-| T2 | Seeded-defect detection test | S2 | inline | pending | |
+| T1 | Accounting studio, trekking agency, coffee exporter before sites | S1 | inline | done (3 sites, 11 pages) | bc90e54 |
+| T2 | Seeded-defect detection test | S2 | inline | done (12/12 detected) | bc90e54 |
