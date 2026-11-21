@@ -1,7 +1,7 @@
-# gitleaks configuration for l55-tienda-estatica-latam.
+# gitleaks configuration for l51-redisenos-conceptuales.
 # Extends the default ruleset; only example files and documented placeholders are allow-listed,
 # never live values. A finding fails `pnpm run ci` and therefore the pre-push hook.
-title = "l55-tienda-estatica-latam"
+title = "l51-redisenos-conceptuales"
 
 [extend]
 useDefault = true

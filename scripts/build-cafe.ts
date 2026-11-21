@@ -3,12 +3,14 @@
  * content, into dist/demos/cafe/despues/. The template is shallow-cloned once into .cache/l55 and
  * reused; only apps/after-cafe/ (content + images) belongs to this repository.
  */
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 
 const L55_TAG = 'v1.0.0';
+/** Tags can move; the build refuses any other commit (review S1). */
+const L55_COMMIT = '38fde9573df02d25a965e80f8f375942c7b9a645';
 const L55_REPO = 'https://github.com/Trysac/l55-tienda-estatica-latam.git';
 const root = process.cwd();
 const clone = join(root, '.cache', 'l55');
@@ -57,6 +59,15 @@ if (!existsSync(join(clone, 'package.json'))) {
   mkdirSync(join(root, '.cache'), { recursive: true });
   run(`git clone --quiet --depth 1 --branch ${L55_TAG} ${L55_REPO} "${clone}"`, root);
 }
+const head = (): string =>
+  execFileSync('git', ['-C', clone, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+if (head() !== L55_COMMIT) {
+  // A stale or tampered cache is rebuilt from scratch, then checked again.
+  rmSync(clone, { recursive: true, force: true });
+  run(`git clone --quiet --depth 1 --branch ${L55_TAG} ${L55_REPO} "${clone}"`, root);
+  if (head() !== L55_COMMIT)
+    throw new Error(`build-cafe: L55 ${L55_TAG} is ${head()}, expected ${L55_COMMIT}`);
+}
 if (!existsSync(join(clone, 'node_modules'))) run('corepack pnpm install --frozen-lockfile', clone);
 
 // The template resolves merchant photos from src/assets/catalog/ (L55 ADR, review A-F1).
@@ -70,7 +81,7 @@ if (!existsSync(og))
     .toFile(og);
 
 rmSync(out, { recursive: true, force: true });
-const site = process.env.SITE_URL ?? 'https://redisenos.example.com';
+const site = process.env.SITE_URL ?? 'https://redisenos-conceptuales.example.com';
 run(`corepack pnpm exec astro build --outDir "${out}"`, clone, {
   STORE_CONTENT_DIR: resolve(root, 'apps', 'after-cafe', 'content'),
   STORE_DEMO: 'sumaq',
