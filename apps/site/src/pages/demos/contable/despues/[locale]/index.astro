@@ -1,0 +1,94 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/contable.css';
+import { contable as s } from '../../../../../sites/contable.ts';
+import { Image } from 'astro:assets';
+import office from '../../../../../assets/generated/contable/office.png';
+import team1 from '../../../../../assets/generated/contable/team-1.png';
+import team2 from '../../../../../assets/generated/contable/team-2.png';
+import team3 from '../../../../../assets/generated/contable/team-3.png';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+  areaServed: 'PE',
+  priceRange: 'S/ 120 - S/ 900',
+  knowsLanguage: ['es', 'en'],
+  email: s.email,
+};
+const band = es
+  ? 'Rediseño ficticio para un caso de estudio · no es un negocio real'
+  : 'Fictitious redesign for a case study · not a real business';
+const footer = `${s.address} · ${s.hours[locale]}`;
+const team = [team1, team2, team3];
+void team;
+void office;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={s.name}
+  description={s.hero[locale].lead}
+  path=""
+  jsonLd={[org]}
+  band={band}
+  footer={footer}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <h1>{s.hero[locale].title}</h1>
+        <p class="lead">{s.hero[locale].lead}</p>
+        <ul class="trust">
+          {s.trust[locale].map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+        <p class="row">
+          <a class="btn" href={`${s.base}/${locale}/contacto/`}>
+            {s.hero[locale].cta}
+          </a>
+          <a class="btn ghost" href={`${s.base}/${locale}/servicios/`}>
+            {es ? 'Ver servicios y precios' : 'See services and prices'}
+          </a>
+        </p>
+      </div>
+      <Image
+        src={office}
+        alt={
+          es
+            ? 'Ilustración de una oficina contable con escritorio y computadora'
+            : 'Illustration of an accounting office with a desk and computer'
+        }
+        widths={[480, 800]}
+        sizes="(min-width: 56rem) 480px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack">
+      <h2>{es ? 'Lo que hacemos por tu empresa' : 'What we do for your company'}</h2>
+      <ul class="grid">
+        {s.services.slice(0, 3).map((x) => (
+          <li class="card">
+            <h3>{x[locale][0]}</h3>
+            <p class="muted">{x[locale][1]}</p>
+            <p class="price">
+              {es ? 'Desde' : 'From'} {x.price}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</AfterLayout>

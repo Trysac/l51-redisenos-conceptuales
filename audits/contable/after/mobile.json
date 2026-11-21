@@ -1,0 +1,111 @@
+{
+  "schema": "audit.v1",
+  "url": "http://127.0.0.1:25102/demos/contable/despues/es/",
+  "device": "mobile",
+  "measured_at": "2026-11-21T06:34:19.415Z",
+  "tool": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  },
+  "lighthouse": {
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100
+  },
+  "vitals": {
+    "lcp_ms": 750,
+    "cls": 0.02,
+    "tbt_ms": 0,
+    "fcp_ms": 750
+  },
+  "weight": {
+    "total_kb": 58.8,
+    "requests": 8,
+    "by_type": {
+      "document": {
+        "kb": 2.4,
+        "requests": 1
+      },
+      "script": {
+        "kb": 0.7,
+        "requests": 1
+      },
+      "stylesheet": {
+        "kb": 2,
+        "requests": 1
+      },
+      "image": {
+        "kb": 2.8,
+        "requests": 1
+      },
+      "font": {
+        "kb": 50.3,
+        "requests": 3
+      },
+      "media": {
+        "kb": 0,
+        "requests": 0
+      },
+      "other": {
+        "kb": 0.5,
+        "requests": 1
+      }
+    }
+  },
+  "images": {
+    "count": 1,
+    "without_dimensions": 0,
+    "legacy_format": 0,
+    "largest_kb": 2.8
+  },
+  "a11y": {
+    "violations": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    },
+    "rules": [],
+    "alt_missing": 0,
+    "alt_generic": 0
+  },
+  "privacy": {
+    "trackers": [],
+    "cookies": [],
+    "insecure_cookies": 0
+  },
+  "seo": {
+    "title": true,
+    "description": true,
+    "viewport": true,
+    "lang": true,
+    "hreflang": 3,
+    "json_ld": {
+      "blocks": 1,
+      "valid": true,
+      "types": [
+        "AccountingService"
+      ]
+    },
+    "sitemap": true,
+    "llms_txt": true
+  },
+  "security": {
+    "csp": true,
+    "insecure_references": 0,
+    "external_hosts": []
+  },
+  "composite": {
+    "score": 100,
+    "parts": {
+      "performance": 100,
+      "accessibility": 100,
+      "weight": 100,
+      "seo": 100,
+      "privacy": 100,
+      "best_practices": 100
+    }
+  }
+}

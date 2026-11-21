@@ -1,0 +1,55 @@
+---
+/** Metrics table: every value is computed from audit JSON (ADR 0002); data-metric attributes let the integrity test compare. */
+import type { Audit } from '../../../../packages/audit/schema.ts';
+import type { MetricKey } from '../lib/case-study.ts';
+import { METRICS, formatValue, improvement } from '../lib/metrics.ts';
+import { t, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  keys: readonly MetricKey[];
+  before: Audit;
+  after: Audit;
+  device: 'mobile' | 'desktop';
+  locale: Locale;
+  slug: string;
+}
+const { keys, before, after, device, locale, slug } = Astro.props;
+---
+
+<table class="lines" data-testid={`metrics-${slug}-${device}`}>
+  <caption class="small muted">
+    {t(locale, 'case.device')}:{t(locale, device === 'mobile' ? 'case.mobile' : 'case.desktop')}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">{t(locale, 'case.metric')}</th>
+      <th scope="col" class="num">
+        {t(locale, 'case.before')}
+      </th>
+      <th scope="col" class="num">
+        {t(locale, 'case.after')}
+      </th>
+      <th scope="col" class="num">
+        {t(locale, 'case.change')}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {keys.map((k) => {
+      const b = METRICS[k].value(before);
+      const a = METRICS[k].value(after);
+      const imp = improvement(k, b, a);
+      return (
+        <tr data-metric={k} data-before={String(b)} data-after={String(a)}>
+          <th scope="row">{METRICS[k].label[locale]}</th>
+          <td class="num">{formatValue(k, b, locale)}</td>
+          <td class="num">{formatValue(k, a, locale)}</td>
+          <td class={`num ${imp >= 0 ? 'delta-good' : 'delta-bad'}`}>
+            {imp >= 0 ? '+' : ''}
+            {imp} %
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

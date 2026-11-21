@@ -1,0 +1,74 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/contable.css';
+import { contable as s } from '../../../../../sites/contable.ts';
+import office from '../../../../../assets/generated/contable/office.png';
+import team1 from '../../../../../assets/generated/contable/team-1.png';
+import team2 from '../../../../../assets/generated/contable/team-2.png';
+import team3 from '../../../../../assets/generated/contable/team-3.png';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+  areaServed: 'PE',
+  priceRange: 'S/ 120 - S/ 900',
+  knowsLanguage: ['es', 'en'],
+  email: s.email,
+};
+const band = es
+  ? 'Rediseño ficticio para un caso de estudio · no es un negocio real'
+  : 'Fictitious redesign for a case study · not a real business';
+const footer = `${s.address} · ${s.hours[locale]}`;
+const team = [team1, team2, team3];
+void team;
+void office;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={es ? 'Servicios y precios' : 'Services and prices'}
+  description={
+    es
+      ? 'Contabilidad, declaraciones, planillas y asesoría tributaria con precios de referencia.'
+      : 'Bookkeeping, tax returns, payroll and tax advice with reference prices.'
+  }
+  path="servicios/"
+  jsonLd={[org]}
+  band={band}
+  footer={footer}
+>
+  <section>
+    <div class="wrap stack">
+      <h1>{es ? 'Servicios y precios de referencia' : 'Services and reference prices'}</h1>
+      <p class="lead">
+        {es
+          ? 'Precios mensuales en soles, sin IGV. Te enviamos una propuesta cerrada según tu régimen y volumen.'
+          : 'Monthly prices in soles, before IGV. We send a fixed proposal for your regime and volume.'}
+      </p>
+      <ul class="grid">
+        {s.services.map((x) => (
+          <li class="card" id={x.id}>
+            <h2>{x[locale][0]}</h2>
+            <p class="muted">{x[locale][1]}</p>
+            <p class="price">
+              {es ? 'Desde' : 'From'} {x.price}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a class="btn" href={`${s.base}/${locale}/contacto/`}>
+          {es ? 'Pedir una propuesta' : 'Ask for a proposal'}
+        </a>
+      </p>
+    </div>
+  </section>
+</AfterLayout>

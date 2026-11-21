@@ -1,0 +1,148 @@
+---
+import Showcase from '../../../layouts/Showcase.astro';
+import BeforeAfter from '../../../components/BeforeAfter.astro';
+import MetricsTable from '../../../components/MetricsTable.astro';
+import { MC001_URL, asLocale, t } from '../../../i18n/index.ts';
+import { caseAudits, cases, hasReport } from '../../../server/cases.ts';
+import type { CaseStudy } from '../../../lib/case-study.ts';
+
+export function getStaticPaths() {
+  return (['es', 'en'] as const).flatMap((locale) =>
+    cases().map((c) => ({ params: { locale, slug: c.slug }, props: { c } })),
+  );
+}
+interface Props {
+  c: CaseStudy;
+}
+const { c } = Astro.props;
+const locale = asLocale(Astro.params.locale);
+const a = caseAudits(c);
+const afterPath = c.after.path.replace(/\/es\/$/, `/${locale}/`);
+const measured = a.after.mobile ?? a.before.mobile;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${c.business.name}: ${t(locale, 'case.compare')}`,
+  about: { '@type': 'Organization', name: c.business.name, description: c.business.sector[locale] },
+  inLanguage: locale,
+};
+---
+
+<Showcase
+  locale={locale}
+  title={c.business.name}
+  description={c.summary[locale]}
+  path={`casos/${c.slug}/`}
+  jsonLd={[ld]}
+>
+  <article class="stack-lg">
+    <header class="stack">
+      <h1>{c.business.name}</h1>
+      <p class="muted">
+        {c.business.sector[locale]} · {t(locale, 'case.fictional', { city: c.business.city })}
+      </p>
+      <p>{c.summary[locale]}</p>
+      <p class="row">
+        <a class="btn btn-ghost" href={c.before.path}>
+          {t(locale, 'case.visitBefore')}
+        </a>
+        <a class="btn" href={afterPath}>
+          {t(locale, 'case.visitAfter')}
+        </a>
+        {hasReport(c.slug) && (
+          <a href={`/audits/${c.slug}/report.pdf`}>{t(locale, 'case.report')}</a>
+        )}
+      </p>
+    </header>
+
+    <section class="stack" aria-labelledby="compare">
+      <h2 id="compare">{t(locale, 'case.compare')}</h2>
+      {c.screenshots.map((s) => (
+        <BeforeAfter
+          before={s.before}
+          after={s.after}
+          alt={s.alt[locale]}
+          device={s.device}
+          locale={locale}
+        />
+      ))}
+    </section>
+
+    <section class="stack" aria-labelledby="problem">
+      <h2 id="problem">{t(locale, 'case.problem')}</h2>
+      <ul>
+        {c.problem.map((p) => (
+          <li>{p[locale]}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="metrics">
+      <h2 id="metrics">{t(locale, 'case.metrics')}</h2>
+      {a.before.mobile && a.after.mobile && a.before.desktop && a.after.desktop ? (
+        <>
+          <MetricsTable
+            keys={c.metrics}
+            before={a.before.mobile}
+            after={a.after.mobile}
+            device="mobile"
+            locale={locale}
+            slug={c.slug}
+          />
+          <MetricsTable
+            keys={c.metrics}
+            before={a.before.desktop}
+            after={a.after.desktop}
+            device="desktop"
+            locale={locale}
+            slug={c.slug}
+          />
+          {measured && (
+            <p class="small muted">
+              {t(locale, 'case.measured', {
+                date: measured.measured_at.slice(0, 10),
+                lh: measured.tool.lighthouse,
+                axe: measured.tool.axe,
+              })}
+            </p>
+          )}
+        </>
+      ) : (
+        <p class="muted">{t(locale, 'case.pending')}</p>
+      )}
+    </section>
+
+    <section class="stack" aria-labelledby="decisions">
+      <h2 id="decisions">{t(locale, 'case.decisions')}</h2>
+      {c.decisions.map((d) => (
+        <div class="panel stack">
+          <h3>{d.title[locale]}</h3>
+          <p>
+            <strong>{t(locale, 'case.why')}:</strong> {d.why[locale]}
+          </p>
+          <p>
+            <strong>{t(locale, 'case.evidence')}:</strong> {d.evidence[locale]}
+          </p>
+        </div>
+      ))}
+    </section>
+
+    <section class="stack" aria-labelledby="notdone">
+      <h2 id="notdone">{t(locale, 'case.notdone')}</h2>
+      <ul>
+        {c.not_done.map((n) => (
+          <li>{n[locale]}</li>
+        ))}
+      </ul>
+    </section>
+
+    <aside class="panel stack">
+      <h2>{t(locale, 'case.cta')}</h2>
+      <p>
+        <a class="btn" href={MC001_URL} rel="noopener noreferrer">
+          {t(locale, 'case.ctaLink')}
+        </a>
+      </p>
+    </aside>
+  </article>
+</Showcase>

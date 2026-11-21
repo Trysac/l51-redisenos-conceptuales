@@ -1,0 +1,95 @@
+# case-study.v1 — words and references only; numbers come from the audits (ADR 0002).
+schema: case-study.v1
+slug: trekking
+order: 2
+business:
+  name: Senderos Qhapaq Trek
+  sector:
+    es: Agencia de trekking
+    en: Trekking agency
+  city: Cusco
+  fictional: true
+summary:
+  es: Una agencia de trekking en Cusco que vende a viajeros extranjeros con una web solo en español, una galería pesadísima y reservas por correo.
+  en: A Cusco trekking agency selling to foreign travellers with a Spanish-only site, a very heavy gallery and bookings by email.
+problem:
+  - es: 'La galería cargaba fotos de cámara sin optimizar: en un celular con 4G la página tardaba demasiado en mostrarse.'
+    en: 'The gallery loaded unoptimised camera photos: on a 4G phone the page took far too long to show.'
+  - es: 'Solo español, sin hreflang: invisible para quien busca "Salkantay trek" en inglés.'
+    en: 'Spanish only, with no hreflang: invisible to someone searching "Salkantay trek" in English.'
+  - es: Las fotos no tenían texto alternativo ni dimensiones, y las reservas pedían el pasaporte por correo.
+    en: Photos had no alternative text or dimensions, and bookings asked for passport data by email.
+decisions:
+  - title:
+      es: Bilingüe desde el inicio (EN/ES)
+      en: Bilingual from day one (EN/ES)
+    why:
+      es: La mayoría de clientes de trekking en Cusco busca en inglés.
+      en: Most trekking customers in Cusco search in English.
+    evidence:
+      es: La auditoría no encontró alternativas de idioma.
+      en: The audit found no language alternates.
+  - title:
+      es: Fotos AVIF en tamaños adaptados y con descripción
+      en: AVIF photos in responsive sizes, with descriptions
+    why:
+      es: Las fotos venden el tour, pero no pueden costar un minuto de espera.
+      en: Photos sell the tour, but they cannot cost a minute of waiting.
+    evidence:
+      es: El peso de imágenes era casi todo el peso de la página.
+      en: Images were almost all of the page weight.
+  - title:
+      es: Itinerario día por día y solicitud de reserva sin datos sensibles
+      en: Day-by-day itineraries and a booking request without sensitive data
+    why:
+      es: El viajero compara itinerarios; el pasaporte se pide después, por un canal seguro.
+      en: Travellers compare itineraries; the passport is requested later, through a secure channel.
+    evidence:
+      es: La página de reservas pedía el pasaporte por correo.
+      en: The booking page asked for the passport by email.
+  - title:
+      es: Datos estructurados TravelAgency y TouristTrip
+      en: TravelAgency and TouristTrip structured data
+    why:
+      es: Ayuda a que cada tour aparezca con su duración y precio.
+      en: Helps each tour show with its duration and price.
+    evidence:
+      es: No había JSON-LD en ninguna página.
+      en: There was no JSON-LD on any page.
+not_done:
+  - es: 'No hay pagos en línea: el depósito se coordina después de confirmar cupos.'
+    en: 'No online payments: the deposit is arranged after availability is confirmed.'
+  - es: Las fotos son ilustraciones del caso; la agencia real usaría sus propias fotos con licencia.
+    en: Photos are case illustrations; a real agency would use its own licensed photos.
+before:
+  path: /demos/trekking/antes/
+  audits:
+    mobile: audits/trekking/before/mobile.json
+    desktop: audits/trekking/before/desktop.json
+after:
+  path: /demos/trekking/despues/es/
+  audits:
+    mobile: audits/trekking/after/mobile.json
+    desktop: audits/trekking/after/desktop.json
+metrics:
+  - composite
+  - lcp
+  - tbt
+  - weight_kb
+  - requests
+  - a11y_violations
+  - lighthouse_perf
+  - lighthouse_seo
+screenshots:
+  - before: trekking-before-mobile.jpg
+    after: trekking-after-mobile.jpg
+    device: mobile
+    alt:
+      es: Inicio de la agencia de trekking en un celular, antes y después
+      en: The trekking agency home page on a phone, before and after
+  - before: trekking-before-desktop.jpg
+    after: trekking-after-desktop.jpg
+    device: desktop
+    alt:
+      es: Inicio de la agencia de trekking en escritorio, antes y después
+      en: The trekking agency home page on desktop, before and after

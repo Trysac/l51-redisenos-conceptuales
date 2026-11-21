@@ -1,7 +1,7 @@
 # After site: case 3 on L55
 
 Objective: Coffee exporter catalog built with the published L55 template v1.0.0, with Incoterms and quote requests.
-Branch: `feat/after-cafe`
+Branch: `feat/site`
 Delivery: direct merge to main after local validation
 Runner: `pnpm build`
 
@@ -11,4 +11,4 @@ Runner: `pnpm build`
 ## Tasks
 | ID | Task | Specs | Route | Status | Commit |
 |---|---|---|---|---|---|
-| T1 | Exporter content for L55 and build integration | S1 | inline | pending | |
+| T1 | Exporter content for L55 and build integration | S1 | inline | done | 53e6ea2 |

@@ -2,7 +2,7 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/contable/antes/",
   "device": "mobile",
-  "measured_at": "2026-11-21T06:12:54.775Z",
+  "measured_at": "2026-11-21T06:33:58.014Z",
   "tool": {
     "lighthouse": "13.6.0",
     "playwright": "1.65.1",
@@ -12,16 +12,16 @@
     "performance": 75,
     "accessibility": 72,
     "best_practices": 96,
-    "seo": 100
+    "seo": 66
   },
   "vitals": {
-    "lcp_ms": 9162,
+    "lcp_ms": 9094,
     "cls": 0,
-    "tbt_ms": 8,
-    "fcp_ms": 1345
+    "tbt_ms": 42,
+    "fcp_ms": 1354
   },
   "weight": {
-    "total_kb": 1600.7,
+    "total_kb": 1604.1,
     "requests": 5,
     "by_type": {
       "document": {
@@ -49,7 +49,7 @@
         "requests": 0
       },
       "other": {
-        "kb": 0.3,
+        "kb": 3.7,
         "requests": 1
       }
     }
@@ -119,12 +119,12 @@
     ]
   },
   "composite": {
-    "score": 69,
+    "score": 67,
     "parts": {
       "performance": 75,
       "accessibility": 45,
-      "weight": 86,
-      "seo": 63,
+      "weight": 85,
+      "seo": 49,
       "privacy": 75,
       "best_practices": 96
     }

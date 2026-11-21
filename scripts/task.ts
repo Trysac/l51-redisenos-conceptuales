@@ -49,6 +49,11 @@ const steps: Record<Target, Step[]> = {
     },
     { name: 'build', cmd: 'node scripts/build-all.ts', requires: 'scripts/build-all.ts' },
     { name: 'dist', cmd: 'node scripts/check-dist.ts', requires: 'scripts/build-all.ts' },
+    {
+      name: 'integrity',
+      cmd: 'vitest run tests/unit/site.test.ts tests/unit/defects.test.ts',
+      requires: 'scripts/build-all.ts',
+    },
     { name: 'manifest', cmd: 'python -I scripts/validate-manifest.py', requires: 'portfolio.yaml' },
     { name: 'deadcode', cmd: 'knip --no-progress', requires: 'apps/site/astro.config.ts' },
     { name: 'secrets', cmd: 'gitleaks git --no-banner --redact .' },
@@ -62,7 +67,7 @@ const steps: Record<Target, Step[]> = {
   eval: [{ name: 'eval', cmd: 'node scripts/eval.ts' }],
   load: [
     { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
-    { name: 'lighthouse', cmd: 'node scripts/lighthouse.ts' },
+    { name: 'lighthouse', cmd: 'node scripts/audit-all.ts --only after --no-shots' },
   ],
 };
 

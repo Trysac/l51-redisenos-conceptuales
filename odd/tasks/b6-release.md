@@ -13,7 +13,7 @@ Runner: `pnpm run ci && pnpm e2e && pnpm eval`
 ## Tasks
 | ID | Task | Specs | Route | Status | Commit |
 |---|---|---|---|---|---|
-| T1 | Improvement and integrity tests | S1 | inline | pending | |
-| T2 | README EN/ES and docs | S2 | inline | pending | |
+| T1 | Improvement and integrity tests | S1 | inline | done | 2c423c2 |
+| T2 | README EN/ES and docs | S2 | inline | done | ba92175 |
 | T3 | Independent reviews | S3 | inline | pending | |
 | T4 | Release v1.0.0 (repository stays private) | S3 | inline | pending | |

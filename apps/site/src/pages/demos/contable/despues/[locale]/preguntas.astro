@@ -1,0 +1,70 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/contable.css';
+import { contable as s } from '../../../../../sites/contable.ts';
+import office from '../../../../../assets/generated/contable/office.png';
+import team1 from '../../../../../assets/generated/contable/team-1.png';
+import team2 from '../../../../../assets/generated/contable/team-2.png';
+import team3 from '../../../../../assets/generated/contable/team-3.png';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+  areaServed: 'PE',
+  priceRange: 'S/ 120 - S/ 900',
+  knowsLanguage: ['es', 'en'],
+  email: s.email,
+};
+const band = es
+  ? 'Rediseño ficticio para un caso de estudio · no es un negocio real'
+  : 'Fictitious redesign for a case study · not a real business';
+const footer = `${s.address} · ${s.hours[locale]}`;
+const team = [team1, team2, team3];
+void team;
+void office;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={es ? 'Preguntas frecuentes' : 'Frequently asked questions'}
+  description={
+    es
+      ? 'Costos, requisitos y atención fuera de Lima.'
+      : 'Costs, requirements and service outside Lima.'
+  }
+  path="preguntas/"
+  jsonLd={[
+    org,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: s.faq.map((f) => ({
+        '@type': 'Question',
+        name: f[locale][0],
+        acceptedAnswer: { '@type': 'Answer', text: f[locale][1] },
+      })),
+    },
+  ]}
+  band={band}
+  footer={footer}
+>
+  <section>
+    <div class="wrap stack">
+      <h1>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h1>
+      {s.faq.map((f) => (
+        <details>
+          <summary>{f[locale][0]}</summary>
+          <p>{f[locale][1]}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</AfterLayout>

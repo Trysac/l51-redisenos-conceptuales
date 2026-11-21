@@ -1,0 +1,66 @@
+---
+/** Accessible before/after comparison (screenshots captured by pnpm audit:all). */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { t, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  before: string;
+  after: string;
+  alt: string;
+  device: 'mobile' | 'desktop';
+  locale: Locale;
+}
+const { before, after, alt, device, locale } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.jpg', {
+  eager: true,
+});
+const b = shots[`/src/assets/screens/${before}`]?.default;
+const a = shots[`/src/assets/screens/${after}`]?.default;
+const id = `ba-${before.replace(/\W/g, '')}`;
+---
+
+{b && a ? (
+  <figure class={device === 'mobile' ? 'device-mobile' : ''}>
+    <before-after
+      data-label-before={t(locale, 'case.before')}
+      data-label-after={t(locale, 'case.after')}
+    >
+      <Image
+        src={b}
+        alt={`${alt} — ${t(locale, 'case.before')}`}
+        widths={[400, 800]}
+        sizes={device === 'mobile' ? '380px' : '(min-width: 70rem) 1100px, 100vw'}
+        format="avif"
+      />
+      <div class="ba-after">
+        <Image
+          src={a}
+          alt={`${alt} — ${t(locale, 'case.after')}`}
+          widths={[400, 800]}
+          sizes={device === 'mobile' ? '380px' : '(min-width: 70rem) 1100px, 100vw'}
+          format="avif"
+        />
+      </div>
+      <button
+        type="button"
+        class="ba-handle"
+        role="slider"
+        id={id}
+        aria-label={t(locale, 'case.slider')}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+      ></button>
+    </before-after>
+    <figcaption class="ba-labels">
+      <span>← {t(locale, 'case.before')}</span>
+      <span>{t(locale, 'case.after')} →</span>
+    </figcaption>
+  </figure>
+) : (
+  <p class="muted">{t(locale, 'case.pending')}</p>
+)}
+<script>
+  import '../scripts/before-after.ts';
+</script>

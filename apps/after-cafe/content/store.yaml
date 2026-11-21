@@ -1,0 +1,55 @@
+# Sumaq Coffee Export — fictitious exporter, built with the L55 template v1.0.0 (ADR 0004).
+name: Sumaq Coffee Export
+slug: sumaq
+order_prefix: SQ
+tagline:
+  es: 'Café verde peruano de altura, por lote, con precios FOB y CIF.'
+  en: 'Peruvian high-altitude green coffee, by lot, with FOB and CIF prices.'
+whatsapp_e164: '+51900000003'
+demo_mode: true
+currency_default: USD
+# Exports are zero-rated for IGV; prices are per 60 kg bag.
+tax: { name: IGV, rate: 0, included: true }
+min_order_minor: 0
+payments:
+  - kind: whatsapp
+    label:
+      {
+        es: 'Cotización por WhatsApp (pago por transferencia o carta de crédito)',
+        en: 'Quote on WhatsApp (paid by wire transfer or letter of credit)',
+      }
+  - kind: link
+    label: { es: 'Pagar la caja de muestras con PayPal', en: 'Pay the sample box with PayPal' }
+    url_by_sku:
+      MUESTRAS-6: https://www.paypal.com/ncp/payment/demo-muestras
+shipping:
+  windows: []
+  zones:
+    - id: courier
+      name: Courier internacional (muestras)
+      districts: [Estados Unidos, Canadá, Unión Europea, Japón, Corea del Sur]
+      fee_minor: 4500
+      eta_days: [5, 9]
+  pickup:
+    address: Almacén de demostración, Callao (ficticio) · contenedores FCL/LCL
+    hours:
+      { es: 'Coordinación de carga de lunes a viernes', en: 'Loading arranged Monday to Friday' }
+legal:
+  business_name: Sumaq Coffee Export S.A.C. (empresa ficticia)
+  terms_md:
+    es: |
+      **Plantilla para completar.** Precios por saco de 60 kg, referenciales según el contrato C de la semana;
+      la cotización final se confirma por WhatsApp o correo. Incoterms 2020.
+    en: |
+      **Template to complete.** Prices per 60 kg bag, indicative against the week's C contract; the final quote is
+      confirmed on WhatsApp or email. Incoterms 2020.
+  privacy_md:
+    es: 'Sin cookies ni rastreadores. Tus datos solo salen cuando abres WhatsApp.'
+    en: 'No cookies or trackers. Your data only leaves when you open WhatsApp.'
+  shipping_md:
+    es: |
+      **FOB Callao:** entregamos el café estibado en el buque en el puerto del Callao. **CIF:** incluye flete y seguro
+      hasta el puerto de destino. Las muestras viajan por courier en 5 a 9 días.
+    en: |
+      **FOB Callao:** coffee delivered on board the vessel at the port of Callao. **CIF:** includes freight and insurance
+      to the destination port. Samples travel by courier in 5 to 9 days.

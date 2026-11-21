@@ -1,0 +1,85 @@
+# case-study.v1 — words and references only; numbers come from the audits (ADR 0002).
+schema: case-study.v1
+slug: cafe
+order: 3
+business:
+  name: Sumaq Coffee Export
+  sector:
+    es: Exportador de café
+    en: Coffee exporter
+  city: Lima
+  fictional: true
+summary:
+  es: Un exportador pequeño de café verde con el catálogo en un PDF pesado, rastreadores de publicidad y ninguna ficha de producto que un comprador pudiera enlazar.
+  en: A small green-coffee exporter with its catalog in a heavy PDF, advertising trackers and no product page a buyer could link to.
+problem:
+  - es: 'El catálogo vivía en un PDF: sin fichas, sin precios por Incoterm, sin forma de pedir cotización.'
+    en: 'The catalog lived in a PDF: no product pages, no prices by Incoterm, no way to request a quote.'
+  - es: Dos rastreadores dejaban cookies sin Secure durante hasta dos años, sin aviso.
+    en: Two trackers set cookies without Secure for up to two years, without notice.
+  - es: Sin descripción ni datos estructurados; imágenes PNG y GIF escaneadas.
+    en: No description or structured data; scanned PNG and GIF images.
+decisions:
+  - title:
+      es: Catálogo con la plantilla L55, no a medida
+      en: Catalog on the L55 template, not custom
+    why:
+      es: Reutilizar la plantilla abierta reduce costo y tiempo de entrega.
+      en: Reusing the open template cuts cost and delivery time.
+    evidence:
+      es: El caso se construyó con L55 v1.0.0 sin copiar su código (ADR 0004).
+      en: The case was built with L55 v1.0.0 without copying its code (ADR 0004).
+  - title:
+      es: Precios FOB por lote y cotización por WhatsApp
+      en: FOB prices per lot and quotes over WhatsApp
+    why:
+      es: El comprador compara Incoterms; la cotización final la confirma el exportador.
+      en: Buyers compare Incoterms; the exporter confirms the final quote.
+    evidence:
+      es: Antes había que escribir un correo para saber cualquier precio.
+      en: Before, any price needed an email.
+  - title:
+      es: Sin rastreadores ni cookies
+      en: No trackers and no cookies
+    why:
+      es: Menos riesgo legal y una página más rápida.
+      en: Less legal risk and a faster page.
+    evidence:
+      es: La auditoría detectó dos rastreadores y cookies sin Secure.
+      en: The audit found two trackers and cookies without Secure.
+not_done:
+  - es: No se integró el ERP del exportador ni el stock en tiempo real.
+    en: The exporter's ERP and real-time stock were not integrated.
+  - es: 'No hay pago en línea: en comercio exterior se paga por transferencia o carta de crédito.'
+    en: 'No online payment: export deals are paid by transfer or letter of credit.'
+before:
+  path: /demos/cafe/antes/
+  audits:
+    mobile: audits/cafe/before/mobile.json
+    desktop: audits/cafe/before/desktop.json
+after:
+  path: /demos/cafe/despues/es/
+  audits:
+    mobile: audits/cafe/after/mobile.json
+    desktop: audits/cafe/after/desktop.json
+metrics:
+  - composite
+  - lcp
+  - weight_kb
+  - requests
+  - a11y_violations
+  - lighthouse_perf
+  - lighthouse_seo
+screenshots:
+  - before: cafe-before-mobile.jpg
+    after: cafe-after-mobile.jpg
+    device: mobile
+    alt:
+      es: Inicio del exportador de café en un celular, antes y después
+      en: The coffee exporter home page on a phone, before and after
+  - before: cafe-before-desktop.jpg
+    after: cafe-after-desktop.jpg
+    device: desktop
+    alt:
+      es: Inicio del exportador de café en escritorio, antes y después
+      en: The coffee exporter home page on desktop, before and after

@@ -1,0 +1,59 @@
+# Manifest for the Portfolio Hub (doc 06). Figures from evidence/metrics.json (2026-11-21).
+schemaVersion: 1
+id: l51-redisenos-conceptuales
+title: Before and after — three measured redesigns
+tagline: Three website redesigns measured with one reproducible audit
+type: application
+domains: [web-performance, accessibility, ux-design, seo]
+status: production-ready
+featured: false
+period: { start: '2026-11', end: '2026-11' }
+role: Architect, designer and sole engineer
+stack: [astro, typescript, playwright, lighthouse, axe-core, zod, sharp, cloudflare-pages]
+links:
+  repo: https://github.com/Trysac/l51-redisenos-conceptuales
+  demo: null # set after the first deploy (docs/handoff/miguel-checklist.md)
+  video: null # stays null until program phase F7 produces the video
+  caseStudy: hub
+problem: >-
+  Small businesses cannot judge a redesign from pictures, and agencies rarely prove what changed.
+  Assumption: a measured before/after with the same open audit convinces better than a mock-up.
+outcomes:
+  - Three after sites reach composite score 100 on mobile and desktop.
+  - Trekking case cuts transferred weight by 99 % and mobile LCP by 98 %.
+  - The audit detects 12 of 12 seeded defects; none remains after the redesign.
+  - Every number on the case pages is read from audit JSON and checked by a test.
+evidence:
+  - { kind: eval, source: evidence/metrics.json, date: '2026-11-21' }
+  - { kind: lighthouse, source: audits/trekking/after/mobile.json, date: '2026-11-21' }
+highlights: [before-after, accessibility, core-web-vitals, reproducible-audit]
+visibility: public
+draft: false
+commercial:
+  name: Antes y después
+  nameValidated: false
+  elevatorPitch: >-
+    A redesign sold with pictures cannot be checked. These three cases show two live sites each and
+    an open audit: the trekking agency goes from a very heavy page to about 72 KB and a perfect score.
+  proofs:
+    - Composite score 100 on all three after sites (evidence/metrics.json)
+    - 12/12 seeded defects detected by the audit (tests/unit/defects.test.ts)
+  audience: Small businesses and agencies in Latin America; recruiters for frontend and product roles
+  differentiator: Unlike Behance boards, every claim links to a live site and a reproducible measurement
+  hook: How much faster would your website be if someone measured it before and after?
+  keywords: [web-redesign, accessibility, core-web-vitals, lighthouse, case-study]
+mesh:
+  provides:
+    - { kind: file, name: audit.v1, schema: schemas/audit.v1.json }
+    - { kind: file, name: case-study.v1, schema: schemas/case-study.v1.json }
+  consumes:
+    - { kind: file, name: catalog.v1, from: l55-tienda-estatica-latam }
+  keys: [url, case_slug]
+  resources: []
+  tech: auto
+  related:
+    - {
+        project: l55-tienda-estatica-latam,
+        type: extends,
+        note: Case 3 is built with the L55 template v1.0.0,
+      }
