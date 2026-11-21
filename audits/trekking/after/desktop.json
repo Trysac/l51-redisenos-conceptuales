@@ -2,7 +2,7 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/trekking/despues/es/",
   "device": "desktop",
-  "measured_at": "2026-11-21T07:16:26.009Z",
+  "measured_at": "2026-11-21T17:34:59.925Z",
   "tool": {
     "lighthouse": "13.6.0",
     "lighthouse_runs": 3,
@@ -19,7 +19,7 @@
     "lcp_ms": 365,
     "cls": 0,
     "tbt_ms": 0,
-    "fcp_ms": 204
+    "fcp_ms": 203
   },
   "weight": {
     "total_kb": 73.4,
