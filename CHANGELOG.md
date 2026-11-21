@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.0.1] — 2026-11-21
+
+UI/UX audit ([report](docs/reviews/ux-audit-2026-11-21.md)): 1 high, 8 medium and 5 low findings, all fixed.
+
+### Fixed
+
+- Landing: a before/after pair of real captures on every case card, a visible "Ver el caso →",
+  and three measured facts read from the audit JSON; professional lead copy, and no internal
+  command in the footer; footer links as a spaced list.
+- Case pages: phone and desktop comparisons side by side on wide screens; the PDF report link is
+  44 px tall; "Dispositivo: Móvil".
+- 44 px header targets (links, brand, skip link) on the showcase and both after sites.
+- Trekking tour page: a 16 : 7 banner and the request button next to the key facts; Spanish
+  altitudes without a separator. Contable: prices aligned across cards.
+- Case 3 built with L55 v1.0.2 (that template's own UX fixes), pinned by commit; all cases
+  re-measured.
+
+### Added
+
+- Hub preview in `portfolio.yaml` (`media.cover`, `media.gallery`) from `scripts/screenshots.ts`;
+  the READMEs open with it.
+- `scripts/ux-audit.ts`: axe, overflow, target size and Hub criteria at 375/768/1366/1440 px, light
+  and dark.
+
 ## [1.0.0] — 2026-11-21
 
 ### Added
