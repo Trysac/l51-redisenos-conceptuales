@@ -1,7 +1,7 @@
 # Antes y después — state
 
-Last update: 2026-11-21 (audit package and before sites merged)
-Phase: F2 — Audit and before sites done; after sites next
+Last update: 2026-11-21 (after sites, case 3 and showcase merged)
+Phase: F3 — Showcase done; release next
 
 ## Waiting on Miguel
 
@@ -13,7 +13,7 @@ none
 
 ## Next step
 
-- B3: after sites for cases 1 and 2.
+- B6: devlog, independent reviews, release v1.0.0 (repository stays private)
 
 ## Blocks
 
@@ -22,8 +22,8 @@ none
 | B0 | Repo, tooling, local validation, devlog, tracking | done | `pnpm run ci` |
 | B1 | packages/audit + audit.v1 + scoring + PDF report | done | `pnpm test` |
 | B2 | Three "before" sites with 12 seeded defects | done | `pnpm audit:all` |
-| B3 | After sites: accounting studio (case 1) and trekking agency (case 2), ES/EN | in-progress | `pnpm e2e` |
-| B4 | After site: coffee exporter on the L55 template v1.0.0 (case 3) | pending | `pnpm build` |
-| B5 | Showcase: index, case pages, before/after slider, methodology | pending | `pnpm e2e` |
-| B6 | Improvement gates, evidence, docs, reviews, release v1.0.0 | pending | `pnpm eval` |
+| B3 | After sites: accounting studio (case 1) and trekking agency (case 2), ES/EN | done | `pnpm e2e` |
+| B4 | After site: coffee exporter on the L55 template v1.0.0 (case 3) | done | `pnpm build` |
+| B5 | Showcase: index, case pages, before/after slider, methodology | done | `pnpm e2e` |
+| B6 | Improvement gates, evidence, docs, reviews, release v1.0.0 | in-progress | `pnpm eval` |
 | DP | Docker phase (none needed) | done | `odd/tasks/docker-phase.md` |
