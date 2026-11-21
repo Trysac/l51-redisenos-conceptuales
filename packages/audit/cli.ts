@@ -13,7 +13,9 @@ const opt = (n: string) => {
   const i = args.indexOf(`--${n}`);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const url = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
+// Flags that take a value; --pdf takes none, so a URL after it is still the URL (review C10).
+const VALUED = new Set(['--out', '--device']);
+const url = args.find((a, i) => !a.startsWith('--') && !VALUED.has(args[i - 1] ?? ''));
 if (!url || !/^https?:\/\//.test(url)) {
   console.error(
     'usage: pnpm audit:site <http(s)-url> [--out audits/x] [--device mobile|desktop|both] [--pdf]',
@@ -22,6 +24,10 @@ if (!url || !/^https?:\/\//.test(url)) {
 }
 const out = opt('out') ?? 'audits/adhoc';
 const which = opt('device') ?? 'both';
+if (!['both', 'mobile', 'desktop'].includes(which)) {
+  console.error(`audit:site: --device must be mobile, desktop or both (got ${which})`);
+  process.exit(2);
+}
 const devicesToRun =
   which === 'both' ? (['mobile', 'desktop'] as const) : ([which] as ['mobile' | 'desktop']);
 mkdirSync(out, { recursive: true });

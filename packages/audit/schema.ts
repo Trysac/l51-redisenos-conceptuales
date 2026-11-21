@@ -23,7 +23,14 @@ export const auditSchema = z
     url: z.url(),
     device: z.enum(['mobile', 'desktop']),
     measured_at: z.string().min(10),
-    tool: z.object({ lighthouse: z.string(), playwright: z.string(), axe: z.string() }).strict(),
+    tool: z
+      .object({
+        lighthouse: z.string(),
+        lighthouse_runs: z.number().int().positive().optional(),
+        playwright: z.string(),
+        axe: z.string(),
+      })
+      .strict(),
     lighthouse: z
       .object({ performance: score, accessibility: score, best_practices: score, seo: score })
       .strict(),

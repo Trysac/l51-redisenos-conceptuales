@@ -4,7 +4,7 @@ import { METRIC_KEYS, caseStudySchema } from '../../apps/site/src/lib/case-study
 import { safeJsonLd } from '../../apps/site/src/lib/jsonld.ts';
 import { auditSchema } from '../../packages/audit/schema.ts';
 import { composite } from '../../packages/audit/score.ts';
-import { perfect } from './audit.test.ts';
+import { perfect } from './fixtures.ts';
 
 describe('every metric reads the audit', () => {
   const a = auditSchema.parse({ ...perfect(), composite: composite(perfect()) });
