@@ -1,5 +1,5 @@
 schema: mirador.v1
-code: "L51"
+code: 'L51'
 name: Antes y después
 phase: F0
-phase_goal: "Repository, tooling and tracking in place"
+phase_goal: 'Repository, tooling and tracking in place'

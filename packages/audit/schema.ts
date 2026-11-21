@@ -7,7 +7,15 @@ import { z } from 'zod';
 const nonneg = z.number().nonnegative();
 const score = z.number().min(0).max(100);
 
-export const resourceTypes = ['document', 'script', 'stylesheet', 'image', 'font', 'media', 'other'] as const;
+export const resourceTypes = [
+  'document',
+  'script',
+  'stylesheet',
+  'image',
+  'font',
+  'media',
+  'other',
+] as const;
 
 export const auditSchema = z
   .object({
@@ -24,7 +32,10 @@ export const auditSchema = z
       .object({
         total_kb: nonneg,
         requests: z.number().int().nonnegative(),
-        by_type: z.record(z.enum(resourceTypes), z.object({ kb: nonneg, requests: z.number().int().nonnegative() }).strict()),
+        by_type: z.record(
+          z.enum(resourceTypes),
+          z.object({ kb: nonneg, requests: z.number().int().nonnegative() }).strict(),
+        ),
       })
       .strict(),
     images: z
@@ -37,8 +48,17 @@ export const auditSchema = z
       .strict(),
     a11y: z
       .object({
-        violations: z.object({ critical: z.number().int(), serious: z.number().int(), moderate: z.number().int(), minor: z.number().int() }).strict(),
-        rules: z.array(z.object({ id: z.string(), impact: z.string(), nodes: z.number().int() }).strict()),
+        violations: z
+          .object({
+            critical: z.number().int(),
+            serious: z.number().int(),
+            moderate: z.number().int(),
+            minor: z.number().int(),
+          })
+          .strict(),
+        rules: z.array(
+          z.object({ id: z.string(), impact: z.string(), nodes: z.number().int() }).strict(),
+        ),
         alt_missing: z.number().int().nonnegative(),
         alt_generic: z.number().int().nonnegative(),
       })
@@ -46,7 +66,17 @@ export const auditSchema = z
     privacy: z
       .object({
         trackers: z.array(z.object({ name: z.string(), url: z.string() }).strict()),
-        cookies: z.array(z.object({ name: z.string(), secure: z.boolean(), same_site: z.string(), http_only: z.boolean(), days: z.number() }).strict()),
+        cookies: z.array(
+          z
+            .object({
+              name: z.string(),
+              secure: z.boolean(),
+              same_site: z.string(),
+              http_only: z.boolean(),
+              days: z.number(),
+            })
+            .strict(),
+        ),
         insecure_cookies: z.number().int().nonnegative(),
       })
       .strict(),
@@ -57,13 +87,23 @@ export const auditSchema = z
         viewport: z.boolean(),
         lang: z.boolean(),
         hreflang: z.number().int().nonnegative(),
-        json_ld: z.object({ blocks: z.number().int().nonnegative(), valid: z.boolean(), types: z.array(z.string()) }).strict(),
+        json_ld: z
+          .object({
+            blocks: z.number().int().nonnegative(),
+            valid: z.boolean(),
+            types: z.array(z.string()),
+          })
+          .strict(),
         sitemap: z.boolean(),
         llms_txt: z.boolean(),
       })
       .strict(),
     security: z
-      .object({ csp: z.boolean(), insecure_references: z.number().int().nonnegative(), external_hosts: z.array(z.string()) })
+      .object({
+        csp: z.boolean(),
+        insecure_references: z.number().int().nonnegative(),
+        external_hosts: z.array(z.string()),
+      })
       .strict(),
     composite: z.object({ score, parts: z.record(z.string(), score) }).strict(),
   })

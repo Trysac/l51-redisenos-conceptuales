@@ -4,8 +4,5 @@
     "noEmit": true,
     "erasableSyntaxOnly": true
   },
-  "include": [
-    "scripts",
-    "packages"
-  ]
+  "include": ["scripts", "packages"]
 }

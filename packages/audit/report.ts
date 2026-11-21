@@ -16,12 +16,22 @@ export function reportHtml(title: string, audits: { label: string; audit: Audit 
       (x) =>
         `<h3>${esc(x.label)} · ${esc(x.audit.device)}</h3><ul>${
           [
-            ...x.audit.a11y.rules.slice(0, 6).map((r) => `axe ${r.id} (${r.impact}, ${String(r.nodes)} elements)`),
+            ...x.audit.a11y.rules
+              .slice(0, 6)
+              .map((r) => `axe ${r.id} (${r.impact}, ${String(r.nodes)} elements)`),
             ...x.audit.privacy.trackers.map((t) => `tracker: ${t.name}`),
-            ...(x.audit.privacy.insecure_cookies ? [`${String(x.audit.privacy.insecure_cookies)} cookies without Secure`] : []),
-            ...(x.audit.security.insecure_references ? [`${String(x.audit.security.insecure_references)} insecure http:// subresources`] : []),
-            ...(x.audit.images.without_dimensions ? [`${String(x.audit.images.without_dimensions)} images without width/height`] : []),
-            ...(x.audit.images.legacy_format ? [`${String(x.audit.images.legacy_format)} images in legacy formats`] : []),
+            ...(x.audit.privacy.insecure_cookies
+              ? [`${String(x.audit.privacy.insecure_cookies)} cookies without Secure`]
+              : []),
+            ...(x.audit.security.insecure_references
+              ? [`${String(x.audit.security.insecure_references)} insecure http:// subresources`]
+              : []),
+            ...(x.audit.images.without_dimensions
+              ? [`${String(x.audit.images.without_dimensions)} images without width/height`]
+              : []),
+            ...(x.audit.images.legacy_format
+              ? [`${String(x.audit.images.legacy_format)} images in legacy formats`]
+              : []),
             ...(x.audit.seo.viewport ? [] : ['no mobile viewport']),
             ...(x.audit.seo.description ? [] : ['no meta description']),
             ...(x.audit.seo.hreflang ? [] : ['no hreflang alternates']),

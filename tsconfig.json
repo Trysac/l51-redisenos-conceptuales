@@ -4,9 +4,7 @@
     "allowImportingTsExtensions": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": false,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
   "include": [
     ".astro/types.d.ts",
@@ -19,9 +17,5 @@
     "vitest.config.ts",
     "playwright.config.ts"
   ],
-  "exclude": [
-    "dist",
-    "dist-*",
-    "node_modules"
-  ]
+  "exclude": ["dist", "dist-*", "node_modules"]
 }

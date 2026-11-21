@@ -26,7 +26,14 @@ function walk(dir: string): string[] {
   });
 }
 const files = walk(dist);
-const htmlFiles = files.filter((f) => f.endsWith('.html') && !f.includes(`${sep}admin${sep}`));
+// The aged "before" sites fail on purpose (ADR 0001); case 3 is L55's build, gated in L55 itself.
+const htmlFiles = files.filter(
+  (f) =>
+    f.endsWith('.html') &&
+    !f.includes(`${sep}admin${sep}`) &&
+    !f.includes(`${sep}antes${sep}`) &&
+    !f.includes(`${sep}cafe${sep}despues${sep}`),
+);
 const problems: string[] = [];
 const external = new Set<string>();
 const gz = (buf: Buffer | string) => gzipSync(buf).length;

@@ -1,0 +1,146 @@
+{
+  "schema": "audit.v1",
+  "url": "http://127.0.0.1:25102/demos/cafe/antes/",
+  "device": "mobile",
+  "measured_at": "2026-11-21T06:12:07.042Z",
+  "tool": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  },
+  "lighthouse": {
+    "performance": 75,
+    "accessibility": 87,
+    "best_practices": 92,
+    "seo": 91
+  },
+  "vitals": {
+    "lcp_ms": 9590,
+    "cls": 0,
+    "tbt_ms": 8,
+    "fcp_ms": 1548
+  },
+  "weight": {
+    "total_kb": 1673.7,
+    "requests": 6,
+    "by_type": {
+      "document": {
+        "kb": 1.2,
+        "requests": 1
+      },
+      "script": {
+        "kb": 86.7,
+        "requests": 3
+      },
+      "stylesheet": {
+        "kb": 0,
+        "requests": 0
+      },
+      "image": {
+        "kb": 1585.5,
+        "requests": 1
+      },
+      "font": {
+        "kb": 0,
+        "requests": 0
+      },
+      "media": {
+        "kb": 0,
+        "requests": 0
+      },
+      "other": {
+        "kb": 0.3,
+        "requests": 1
+      }
+    }
+  },
+  "images": {
+    "count": 1,
+    "without_dimensions": 0,
+    "legacy_format": 1,
+    "largest_kb": 1585.5
+  },
+  "a11y": {
+    "violations": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "rules": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1
+      }
+    ],
+    "alt_missing": 0,
+    "alt_generic": 0
+  },
+  "privacy": {
+    "trackers": [
+      {
+        "name": "google-analytics",
+        "url": "http://127.0.0.1:25102/demos/cafe/antes/stubs/google-analytics.js"
+      },
+      {
+        "name": "facebook-pixel",
+        "url": "http://127.0.0.1:25102/demos/cafe/antes/stubs/fbevents.js"
+      }
+    ],
+    "cookies": [
+      {
+        "name": "_ga",
+        "secure": false,
+        "same_site": "Lax",
+        "http_only": false,
+        "days": 400
+      },
+      {
+        "name": "_gid",
+        "secure": false,
+        "same_site": "Lax",
+        "http_only": false,
+        "days": 1
+      },
+      {
+        "name": "_fbp",
+        "secure": false,
+        "same_site": "Lax",
+        "http_only": false,
+        "days": 90
+      }
+    ],
+    "insecure_cookies": 3
+  },
+  "seo": {
+    "title": true,
+    "description": false,
+    "viewport": true,
+    "lang": true,
+    "hreflang": 0,
+    "json_ld": {
+      "blocks": 0,
+      "valid": false,
+      "types": []
+    },
+    "sitemap": false,
+    "llms_txt": false
+  },
+  "security": {
+    "csp": false,
+    "insecure_references": 0,
+    "external_hosts": []
+  },
+  "composite": {
+    "score": 70,
+    "parts": {
+      "performance": 75,
+      "accessibility": 87,
+      "weight": 74,
+      "seo": 59,
+      "privacy": 0,
+      "best_practices": 92
+    }
+  }
+}

@@ -3,7 +3,7 @@
  * (packages/tokens/src/tokens.ts). `--check` fails when the generated files are stale.
  * Plays the role of u277-design-token-sync inside this repo (ADR 0006).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 interface Leaf {
@@ -74,10 +74,11 @@ export type ColorToken = keyof typeof light;
 `;
 
 const outputs: [string, string][] = [
-  [join(root, 'src', 'styles', 'tokens.css'), css],
+  [join(root, 'apps', 'site', 'src', 'styles', 'tokens.css'), css],
   [join(root, 'packages', 'tokens', 'src', 'tokens.ts'), ts],
 ];
 const check = process.argv.includes('--check');
+mkdirSync(join(root, 'apps', 'site', 'src', 'styles'), { recursive: true });
 let stale = 0;
 for (const [file, content] of outputs) {
   if (check) {

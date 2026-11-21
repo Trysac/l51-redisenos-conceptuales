@@ -1,0 +1,120 @@
+{
+  "schema": "audit.v1",
+  "url": "http://127.0.0.1:25102/demos/trekking/antes/",
+  "device": "desktop",
+  "measured_at": "2026-11-21T06:11:56.450Z",
+  "tool": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  },
+  "lighthouse": {
+    "performance": 75,
+    "accessibility": 71,
+    "best_practices": 96,
+    "seo": 91
+  },
+  "vitals": {
+    "lcp_ms": 7946,
+    "cls": 0.003,
+    "tbt_ms": 0,
+    "fcp_ms": 301
+  },
+  "weight": {
+    "total_kb": 13579.2,
+    "requests": 11,
+    "by_type": {
+      "document": {
+        "kb": 1.3,
+        "requests": 1
+      },
+      "script": {
+        "kb": 85.8,
+        "requests": 1
+      },
+      "stylesheet": {
+        "kb": 0,
+        "requests": 0
+      },
+      "image": {
+        "kb": 13491.8,
+        "requests": 8
+      },
+      "font": {
+        "kb": 0,
+        "requests": 0
+      },
+      "media": {
+        "kb": 0,
+        "requests": 0
+      },
+      "other": {
+        "kb": 0.3,
+        "requests": 1
+      }
+    }
+  },
+  "images": {
+    "count": 9,
+    "without_dimensions": 9,
+    "legacy_format": 0,
+    "largest_kb": 1687.6
+  },
+  "a11y": {
+    "violations": {
+      "critical": 1,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "rules": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1
+      },
+      {
+        "id": "image-alt",
+        "impact": "critical",
+        "nodes": 9
+      }
+    ],
+    "alt_missing": 9,
+    "alt_generic": 0
+  },
+  "privacy": {
+    "trackers": [],
+    "cookies": [],
+    "insecure_cookies": 0
+  },
+  "seo": {
+    "title": true,
+    "description": true,
+    "viewport": false,
+    "lang": true,
+    "hreflang": 0,
+    "json_ld": {
+      "blocks": 0,
+      "valid": false,
+      "types": []
+    },
+    "sitemap": false,
+    "llms_txt": false
+  },
+  "security": {
+    "csp": false,
+    "insecure_references": 0,
+    "external_hosts": []
+  },
+  "composite": {
+    "score": 56,
+    "parts": {
+      "performance": 75,
+      "accessibility": 20,
+      "weight": 30,
+      "seo": 59,
+      "privacy": 90,
+      "best_practices": 96
+    }
+  }
+}
