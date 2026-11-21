@@ -40,3 +40,6 @@ apps/site/src/assets/generated/
 apps/site/public/og.png
 .cache/
 apps/after-cafe/images/
+
+# UX audit runs (scripts/ux-audit.ts); the report keeps the captures it cites
+reports/ux-audit/
