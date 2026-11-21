@@ -90,12 +90,17 @@ export const METRICS: Record<MetricKey, MetricDef> = {
   },
 };
 
-/** Relative improvement in % (positive = better), rounded to an integer. */
-export function improvement(key: MetricKey, before: number, after: number): number {
+/** Relative improvement in % (positive = better), unrounded: the gate compares this (review C7). */
+export function improvementExact(key: MetricKey, before: number, after: number): number {
   const def = METRICS[key];
   if (before === 0) return after === 0 ? 0 : def.lowerIsBetter ? -100 : 100;
   const change = ((after - before) / Math.abs(before)) * 100;
-  return Math.round(def.lowerIsBetter ? -change : change);
+  return def.lowerIsBetter ? -change : change;
+}
+
+/** Relative improvement in % rounded to an integer, as shown on the pages. */
+export function improvement(key: MetricKey, before: number, after: number): number {
+  return Math.round(improvementExact(key, before, after));
 }
 
 export function formatValue(key: MetricKey, v: number, locale: 'es' | 'en'): string {
@@ -114,14 +119,24 @@ export function formatValue(key: MetricKey, v: number, locale: 'es' | 'en'): str
   return `${fmt.format(v)}${def.unit === '/100' ? '' : def.unit ? ` ${def.unit}` : ''}`;
 }
 
-/** Sheet §7 minimum-improvement gate for an after site. Returns the failed conditions. */
+/**
+ * Minimum-improvement gate for an after site. Returns the failed conditions.
+ * Sheet §7: LCP ≥ 50 % better, weight ≥ 60 % lighter, 0 axe rules, Lighthouse performance ≥ 95.
+ * Common sheet §6 (review A3): accessibility 100, best practices ≥ 95, SEO 100, mobile LCP < 2 s.
+ */
 export function improvementGate(before: Audit, after: Audit): string[] {
   const failed: string[] = [];
-  if (improvement('lcp', before.vitals.lcp_ms, after.vitals.lcp_ms) < 50)
+  if (improvementExact('lcp', before.vitals.lcp_ms, after.vitals.lcp_ms) < 50)
     failed.push('LCP must improve by at least 50 %');
-  if (improvement('weight_kb', before.weight.total_kb, after.weight.total_kb) < 60)
+  if (improvementExact('weight_kb', before.weight.total_kb, after.weight.total_kb) < 60)
     failed.push('weight must drop by at least 60 %');
   if (after.a11y.rules.length > 0) failed.push('axe violations must be 0');
-  if (after.lighthouse.performance < 95) failed.push('Lighthouse performance must be at least 95');
+  const lh = after.lighthouse;
+  if (lh.performance < 95) failed.push('Lighthouse performance must be at least 95');
+  if (lh.accessibility < 100) failed.push('Lighthouse accessibility must be 100');
+  if (lh.best_practices < 95) failed.push('Lighthouse best practices must be at least 95');
+  if (lh.seo < 100) failed.push('Lighthouse SEO must be 100');
+  if (after.device === 'mobile' && after.vitals.lcp_ms >= 2000)
+    failed.push('mobile LCP must be under 2 s');
   return failed;
 }

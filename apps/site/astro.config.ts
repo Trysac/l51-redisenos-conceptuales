@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { THEME_INIT } from './src/scripts/theme-init.ts';
 
 const themeHash = `sha256-${createHash('sha256').update(THEME_INIT).digest('base64')}` as const;
-const site = process.env.SITE_URL ?? 'https://redisenos.example.com';
+const site = process.env.SITE_URL ?? 'https://redisenos-conceptuales.example.com';
 
 // One app for the showcase and the after sites of cases 1 and 2 (ADR 0003); output merged into
 // dist/ by scripts/build-all.ts together with the before sites and case 3 (L55).

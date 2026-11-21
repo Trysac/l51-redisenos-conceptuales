@@ -1,0 +1,76 @@
+---
+/** Accessibility statement (common sheet §2.5): target, how it is checked, known limits, contact. */
+import Showcase from '../../layouts/Showcase.astro';
+import { REPO_URL, asLocale, t } from '../../i18n/index.ts';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = asLocale(Astro.params.locale);
+const es = locale === 'es';
+---
+
+<Showcase
+  locale={locale}
+  title={t(locale, 'footer.a11y')}
+  description={
+    es
+      ? 'Nivel de accesibilidad objetivo, cómo se comprueba y límites conocidos.'
+      : 'Target accessibility level, how it is checked and known limits.'
+  }
+  path="accesibilidad/"
+>
+  <article class="prose stack">
+    <h1>{t(locale, 'footer.a11y')}</h1>
+    <p>
+      {es
+        ? 'Objetivo: WCAG 2.2 nivel AA para la vitrina y los sitios «después». Los sitios «antes» incumplen criterios a propósito: son el punto de partida medido de cada caso.'
+        : 'Target: WCAG 2.2 level AA for the showcase and the "after" sites. The "before" sites fail criteria on purpose: they are the measured starting point of each case.'}
+    </p>
+    <h2>{es ? 'Cómo se comprueba' : 'How it is checked'}</h2>
+    <ul>
+      <li>
+        {es
+          ? 'axe-core en cada ruta, en tema claro y oscuro, en cada validación local (cero violaciones graves o críticas).'
+          : 'axe-core on every route, in light and dark themes, on every local validation run (zero serious or critical violations).'}
+      </li>
+      <li>
+        {es
+          ? 'Lighthouse accesibilidad 100 como condición de publicación de cada sitio «después».'
+          : 'Lighthouse accessibility 100 as a release condition for every "after" site.'}
+      </li>
+      <li>
+        {es
+          ? 'Pruebas de teclado: el deslizador antes/después es un control role="slider" con flechas, Inicio y Fin; los formularios marcan y enfocan el primer error.'
+          : 'Keyboard tests: the before/after slider is a role="slider" control with arrows, Home and End; forms mark and focus the first error.'}
+      </li>
+    </ul>
+    <h2 id="manual">{es ? 'Comprobaciones manuales' : 'Manual checks'}</h2>
+    <p>
+      {es
+        ? 'Pendiente: una pasada con lector de pantalla (NVDA o TalkBack) por caso, hecha por una persona.'
+        : 'Pending: one screen-reader pass (NVDA or TalkBack) per case, done by a person.'}
+    </p>
+    <h2>{es ? 'Límites conocidos' : 'Known limits'}</h2>
+    <ul>
+      <li>
+        {es
+          ? 'Las capturas del deslizador son imágenes: su texto alternativo describe el sitio, no transcribe cada palabra. Ambos sitios se pueden visitar.'
+          : 'The slider screenshots are images: their alternative text describes the site rather than transcribing every word. Both sites can be visited.'}
+      </li>
+      <li>
+        {es
+          ? 'Los informes PDF se generan etiquetados (árbol de estructura) a partir de HTML, pero no se han revisado a mano con un lector de pantalla; los mismos datos están en las tablas de cada caso.'
+          : 'The PDF reports are generated as tagged PDFs (structure tree) from HTML, but have not been checked by hand with a screen reader; the same data is in each case’s tables.'}
+      </li>
+    </ul>
+    <h2>{es ? 'Contacto' : 'Contact'}</h2>
+    <p>
+      {es ? 'Si algo no le funciona, ' : 'If something does not work for you, '}
+      <a href={`${REPO_URL}/issues`} rel="noopener noreferrer">
+        {es ? 'abra un issue en el repositorio' : 'open an issue in the repository'}
+      </a>
+      .
+    </p>
+  </article>
+</Showcase>

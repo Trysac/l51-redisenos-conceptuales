@@ -21,6 +21,7 @@ export default defineConfig({
       ? [
           { name: 'firefox', use: { ...devices['Desktop Firefox'] }, grep: /@flow/ },
           { name: 'webkit', use: { ...devices['Desktop Safari'] }, grep: /@flow/ },
+          { name: 'iphone14', use: { ...devices['iPhone 14'] }, grep: /@mobile/ },
         ]
       : []),
   ],
