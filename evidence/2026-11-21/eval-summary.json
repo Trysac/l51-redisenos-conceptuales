@@ -1,0 +1,210 @@
+{
+  "schema": "l51-eval.v1",
+  "generated_at": "2026-11-21",
+  "cases": {
+    "contable": {
+      "mobile": {
+        "composite": {
+          "before": 67,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 9094,
+          "after": 750,
+          "improvement_pct": 92
+        },
+        "weight_kb": {
+          "before": 1604.1,
+          "after": 58.8,
+          "improvement_pct": 96
+        },
+        "requests": {
+          "before": 5,
+          "after": 8
+        },
+        "axe_rules": {
+          "before": 4,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:34:19.415Z"
+      },
+      "desktop": {
+        "composite": {
+          "before": 72,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 1571,
+          "after": 320,
+          "improvement_pct": 80
+        },
+        "weight_kb": {
+          "before": 1604.1,
+          "after": 57.8,
+          "improvement_pct": 96
+        },
+        "requests": {
+          "before": 5,
+          "after": 8
+        },
+        "axe_rules": {
+          "before": 4,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:34:29.569Z"
+      }
+    },
+    "trekking": {
+      "mobile": {
+        "composite": {
+          "before": 51,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 78307,
+          "after": 1427,
+          "improvement_pct": 98
+        },
+        "weight_kb": {
+          "before": 13582.6,
+          "after": 72.1,
+          "improvement_pct": 99
+        },
+        "requests": {
+          "before": 11,
+          "after": 12
+        },
+        "axe_rules": {
+          "before": 2,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:35:01.630Z"
+      },
+      "desktop": {
+        "composite": {
+          "before": 54,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 7946,
+          "after": 364,
+          "improvement_pct": 95
+        },
+        "weight_kb": {
+          "before": 13582.6,
+          "after": 73.4,
+          "improvement_pct": 99
+        },
+        "requests": {
+          "before": 11,
+          "after": 12
+        },
+        "axe_rules": {
+          "before": 2,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:35:12.773Z"
+      }
+    },
+    "cafe": {
+      "mobile": {
+        "composite": {
+          "before": 67,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 9624,
+          "after": 753,
+          "improvement_pct": 92
+        },
+        "weight_kb": {
+          "before": 1677.1,
+          "after": 93.4,
+          "improvement_pct": 94
+        },
+        "requests": {
+          "before": 6,
+          "after": 20
+        },
+        "axe_rules": {
+          "before": 1,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:35:45.761Z"
+      },
+      "desktop": {
+        "composite": {
+          "before": 72,
+          "after": 100
+        },
+        "lcp_ms": {
+          "before": 1663,
+          "after": 367,
+          "improvement_pct": 78
+        },
+        "weight_kb": {
+          "before": 1677.1,
+          "after": 93.4,
+          "improvement_pct": 94
+        },
+        "requests": {
+          "before": 6,
+          "after": 20
+        },
+        "axe_rules": {
+          "before": 1,
+          "after": 0
+        },
+        "lighthouse_after": {
+          "performance": 100,
+          "accessibility": 100,
+          "best_practices": 100,
+          "seo": 100
+        },
+        "measured_at": "2026-11-21T06:35:56.848Z"
+      }
+    }
+  },
+  "build_seconds": {
+    "assets": 0.4,
+    "site": 5.6,
+    "before": 1.4,
+    "cafe": 8.5
+  },
+  "tests": {
+    "unit": 94,
+    "e2e": 42,
+    "coverage_lines_pct": 97.43
+  },
+  "seeded_defects_detected": 12
+}

@@ -7,6 +7,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chromium, devices } from '@playwright/test';
 import { collect } from '../packages/audit/collect.ts';
 import { reportHtml, writePdf } from '../packages/audit/report.ts';
 import type { Audit } from '../packages/audit/schema.ts';
@@ -77,6 +78,37 @@ try {
         reportHtml(`Audit report: ${c.slug} (fictitious business)`, all),
         join('audits', c.slug, 'report.pdf'),
       );
+  }
+  // Screenshots for the before/after slider (viewport captures, JPEG), unless --no-shots.
+  if (!args.includes('--no-shots')) {
+    const browser = await chromium.launch();
+    try {
+      mkdirSync('apps/site/src/assets/screens', { recursive: true });
+      for (const c of CASES) {
+        if (onlyCase && c.slug !== onlyCase) continue;
+        for (const side of ['before', 'after'] as const) {
+          const path = side === 'before' ? c.before : c.after;
+          if (!existsSync(join('dist', path, 'index.html'))) continue;
+          for (const d of ['mobile', 'desktop'] as const) {
+            const ctx = await browser.newContext(
+              d === 'mobile' ? devices['Pixel 7'] : { viewport: { width: 1280, height: 800 } },
+            );
+            const page = await ctx.newPage();
+            await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+            await page.evaluate(() => document.fonts.ready);
+            await page.screenshot({
+              path: `apps/site/src/assets/screens/${c.slug}-${side}-${d}.jpg`,
+              type: 'jpeg',
+              quality: 78,
+            });
+            await ctx.close();
+          }
+        }
+      }
+      console.log('audit:all: screenshots → apps/site/src/assets/screens/');
+    } finally {
+      await browser.close();
+    }
   }
 } finally {
   server.kill();
