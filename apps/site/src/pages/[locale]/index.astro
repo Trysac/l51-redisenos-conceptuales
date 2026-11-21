@@ -2,7 +2,6 @@
 import Showcase from '../../layouts/Showcase.astro';
 import { asLocale, t } from '../../i18n/index.ts';
 import { caseAudits, cases } from '../../server/cases.ts';
-import { improvement } from '../../lib/metrics.ts';
 
 export function getStaticPaths() {
   return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
@@ -12,11 +11,7 @@ const rows = cases().map((c) => {
   const a = caseAudits(c);
   const b = a.before.mobile?.composite.score ?? null;
   const af = a.after.mobile?.composite.score ?? null;
-  const w =
-    a.before.mobile && a.after.mobile
-      ? improvement('weight_kb', a.before.mobile.weight.total_kb, a.after.mobile.weight.total_kb)
-      : null;
-  return { c, b, af, w };
+  return { c, b, af };
 });
 const jump = rows
   .filter((r) => r.b !== null && r.af !== null)

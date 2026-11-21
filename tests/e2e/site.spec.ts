@@ -17,6 +17,8 @@ const ROUTES = [
   '/en/casos/trekking/',
   '/es/casos/cafe/',
   '/es/metodologia/',
+  '/en/licencias/',
+  '/es/accesibilidad/',
   '/demos/contable/despues/es/',
   '/demos/contable/despues/en/servicios/',
   '/demos/contable/despues/es/preguntas/',

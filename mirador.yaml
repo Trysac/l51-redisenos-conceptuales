@@ -1,5 +1,5 @@
 schema: mirador.v1
 code: 'L51'
 name: Antes y después
-phase: F2
-phase_goal: 'After sites and showcase'
+phase: F6
+phase_goal: 'Reviews resolved, release v1.0.0'

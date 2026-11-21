@@ -9,12 +9,12 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 9094,
-          "after": 750,
+          "before": 9163,
+          "after": 753,
           "improvement_pct": 92
         },
         "weight_kb": {
-          "before": 1604.1,
+          "before": 1604.3,
           "after": 58.8,
           "improvement_pct": 96
         },
@@ -32,7 +32,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:34:19.415Z"
+        "measured_at": "2026-11-21T07:14:12.064Z"
       },
       "desktop": {
         "composite": {
@@ -40,12 +40,12 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 1571,
-          "after": 320,
-          "improvement_pct": 80
+          "before": 1573,
+          "after": 326,
+          "improvement_pct": 79
         },
         "weight_kb": {
-          "before": 1604.1,
+          "before": 1604.3,
           "after": 57.8,
           "improvement_pct": 96
         },
@@ -63,22 +63,22 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:34:29.569Z"
+        "measured_at": "2026-11-21T07:14:40.369Z"
       }
     },
     "trekking": {
       "mobile": {
         "composite": {
-          "before": 51,
+          "before": 54,
           "after": 100
         },
         "lcp_ms": {
-          "before": 78307,
-          "after": 1427,
+          "before": 78319,
+          "after": 1431,
           "improvement_pct": 98
         },
         "weight_kb": {
-          "before": 13582.6,
+          "before": 13582.7,
           "after": 72.1,
           "improvement_pct": 99
         },
@@ -96,7 +96,7 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:35:01.630Z"
+        "measured_at": "2026-11-21T07:15:59.735Z"
       },
       "desktop": {
         "composite": {
@@ -104,12 +104,12 @@
           "after": 100
         },
         "lcp_ms": {
-          "before": 7946,
-          "after": 364,
+          "before": 7952,
+          "after": 365,
           "improvement_pct": 95
         },
         "weight_kb": {
-          "before": 13582.6,
+          "before": 13582.7,
           "after": 73.4,
           "improvement_pct": 99
         },
@@ -127,22 +127,22 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:35:12.773Z"
+        "measured_at": "2026-11-21T07:16:26.009Z"
       }
     },
     "cafe": {
       "mobile": {
         "composite": {
-          "before": 67,
+          "before": 69,
           "after": 100
         },
         "lcp_ms": {
-          "before": 9624,
-          "after": 753,
+          "before": 9622,
+          "after": 754,
           "improvement_pct": 92
         },
         "weight_kb": {
-          "before": 1677.1,
+          "before": 1677.3,
           "after": 93.4,
           "improvement_pct": 94
         },
@@ -160,20 +160,20 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:35:45.761Z"
+        "measured_at": "2026-11-21T07:17:45.106Z"
       },
       "desktop": {
         "composite": {
-          "before": 72,
+          "before": 74,
           "after": 100
         },
         "lcp_ms": {
-          "before": 1663,
-          "after": 367,
-          "improvement_pct": 78
+          "before": 1662,
+          "after": 424,
+          "improvement_pct": 74
         },
         "weight_kb": {
-          "before": 1677.1,
+          "before": 1677.3,
           "after": 93.4,
           "improvement_pct": 94
         },
@@ -191,20 +191,23 @@
           "best_practices": 100,
           "seo": 100
         },
-        "measured_at": "2026-11-21T06:35:56.848Z"
+        "measured_at": "2026-11-21T07:18:12.794Z"
       }
     }
   },
   "build_seconds": {
-    "assets": 0.4,
-    "site": 5.6,
-    "before": 1.4,
-    "cafe": 8.5
+    "assets": 0.3,
+    "site": 4.3,
+    "before": 1.2,
+    "cafe": 7
   },
   "tests": {
-    "unit": 94,
-    "e2e": 42,
-    "coverage_lines_pct": 97.43
+    "unit": 127,
+    "e2e": 63,
+    "coverage_lines_pct": 100
   },
-  "seeded_defects_detected": 12
+  "seeded_defects": {
+    "listed": 12,
+    "detected": 12
+  }
 }

@@ -7,3 +7,15 @@
 - Created `Trysac/l51-redisenos-conceptuales` (private) with a repo-local noreply git identity.
 - Reused L55's tooling (task runner, devlog report, dist gate, tokens): the reuse experiment of the
   common sheet §12 starts here.
+- F1-F5: audit package (audit.v1, composite score), three aged before sites with 12 seeded
+  defects, after sites for cases 1 and 2, case 3 on L55 v1.0.0, showcase with slider and tables read
+  from audit JSON. ci green after three small fixes (coverage, input types, dead export: E005-E007).
+- F6: three independent reviews (code 1 high/5 medium/7 low; security 0/2/9; architecture 2/8/6).
+  The high code finding was real: the local server sent JPEGs as octet-stream, so legacy images were
+  not counted and one "before" score was inflated. Fixed, then every audit re-measured with 3
+  Lighthouse runs per page (median); the numbers moved by a few points and the README now
+  regenerates them (ci fails on drift). Resolution table: docs/reviews/README.md.
+- Reuse finding for the common sheet §12: the copied Makefile and SECURITY.md kept L55 targets and
+  text (review A1, S9). Copying tooling needs a "rename everything" pass, or the shared template.
+- Close: v1.0.0 tagged, repository kept private (owner's instruction); publication and deploy are
+  needs-miguel.

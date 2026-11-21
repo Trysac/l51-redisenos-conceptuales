@@ -68,7 +68,14 @@ export async function writePdf(html: string, file: string): Promise<void> {
   try {
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'load' });
-    await page.pdf({ path: file, format: 'A4', printBackground: true });
+    // Tagged PDF (structure tree and outline) so screen readers can read the report.
+    await page.pdf({
+      path: file,
+      format: 'A4',
+      printBackground: true,
+      tagged: true,
+      outline: true,
+    });
   } finally {
     await browser.close();
   }

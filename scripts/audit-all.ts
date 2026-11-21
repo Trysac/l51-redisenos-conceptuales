@@ -1,5 +1,5 @@
 /**
- * pnpm audit:all [--only before|after] [--case slug] [--device mobile|desktop|both]
+ * pnpm audit:all [--only before|after] [--case slug] [--device mobile|desktop|both] [--out dir]
  * Serves dist/ on 127.0.0.1:25102 (gzip, like Pages), audits every case's before and after home
  * pages on mobile and desktop, and writes audits/<case>/<before|after>/<device>.json plus
  * audits/<case>/report.pdf. The showcase reads only these files (ADR 0002).
@@ -26,6 +26,12 @@ const opt = (n: string) => {
 const only = opt('only');
 const onlyCase = opt('case');
 const which = opt('device') ?? 'both';
+if (!['both', 'mobile', 'desktop'].includes(which)) {
+  console.error(`audit:all: --device must be mobile, desktop or both (got ${which})`);
+  process.exit(2);
+}
+// --out writes elsewhere (the load target), so the committed audits stay one coherent run (C6).
+const out = opt('out') ?? 'audits';
 const deviceList =
   which === 'both' ? (['mobile', 'desktop'] as const) : ([which] as ['mobile' | 'desktop']);
 const PORT = 25102;
@@ -35,10 +41,31 @@ if (!existsSync('dist')) {
   console.error('audit:all: dist/ missing, run pnpm build first');
   process.exit(1);
 }
+async function up(): Promise<boolean> {
+  try {
+    await fetch(`${origin}/`, { signal: AbortSignal.timeout(500) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+// A server already on the port could be serving another build: refuse it (review C9).
+if (await up()) {
+  console.error(`audit:all: port ${String(PORT)} is busy; stop that server first`);
+  process.exit(1);
+}
 const server = spawn(process.execPath, ['scripts/serve.ts', 'dist', String(PORT)], {
-  stdio: 'ignore',
+  stdio: ['ignore', 'ignore', 'inherit'],
 });
-await new Promise((r) => setTimeout(r, 1500));
+const deadline = Date.now() + 15_000;
+while (!(await up())) {
+  if (Date.now() > deadline) {
+    server.kill();
+    console.error('audit:all: server did not start');
+    process.exit(1);
+  }
+  await new Promise((r) => setTimeout(r, 100));
+}
 try {
   for (const c of CASES) {
     if (onlyCase && c.slug !== onlyCase) continue;
@@ -49,7 +76,7 @@ try {
         console.log(`audit:all: skip ${c.slug} ${side} (not built)`);
         continue;
       }
-      const dir = join('audits', c.slug, side);
+      const dir = join(out, c.slug, side);
       mkdirSync(dir, { recursive: true });
       for (const d of deviceList) {
         const audit = await collect(`${origin}${path}`, d);
@@ -62,7 +89,7 @@ try {
     // The PDF always compares both sides when both exist on disk.
     const all = (['before', 'after'] as const).flatMap((side) =>
       deviceList.flatMap((d) => {
-        const f = join('audits', c.slug, side, `${d}.json`);
+        const f = join(out, c.slug, side, `${d}.json`);
         return existsSync(f)
           ? [
               {
@@ -76,7 +103,7 @@ try {
     if (all.length)
       await writePdf(
         reportHtml(`Audit report: ${c.slug} (fictitious business)`, all),
-        join('audits', c.slug, 'report.pdf'),
+        join(out, c.slug, 'report.pdf'),
       );
   }
   // Screenshots for the before/after slider (viewport captures, JPEG), unless --no-shots.

@@ -12,3 +12,11 @@
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T01:41:39-05:00","branch":"feat/site","sha":"3b856a5","target":"ci","conclusion":"failure","minutes":0.03,"failed_step":"format","tests_total":114,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T01:42:37-05:00","branch":"feat/site","sha":"3b856a5","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":114,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T01:43:40-05:00","branch":"feat/site","sha":"3b856a5","target":"e2e","conclusion":"success","minutes":0.93,"failed_step":null,"tests_total":56,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T01:45:10-05:00","branch":"main","sha":"464a3aa","target":"ci","conclusion":"success","minutes":0.92,"failed_step":null,"tests_total":114,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:18:22-05:00","branch":"fix/reviews","sha":"464a3aa","target":"eval","conclusion":"success","minutes":5.61,"failed_step":null,"tests_total":7,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:18:56-05:00","branch":"fix/reviews","sha":"464a3aa","target":"ci","conclusion":"failure","minutes":0.25,"failed_step":"lint","tests_total":114,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:19:41-05:00","branch":"fix/reviews","sha":"464a3aa","target":"ci","conclusion":"failure","minutes":0.27,"failed_step":"lint","tests_total":114,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:20:28-05:00","branch":"fix/reviews","sha":"464a3aa","target":"ci","conclusion":"failure","minutes":0.6,"failed_step":"contracts","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:21:30-05:00","branch":"fix/reviews","sha":"464a3aa","target":"ci","conclusion":"failure","minutes":0.92,"failed_step":"figures","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:23:20-05:00","branch":"fix/reviews","sha":"464a3aa","target":"ci","conclusion":"success","minutes":1.07,"failed_step":null,"tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T02:24:37-05:00","branch":"fix/reviews","sha":"464a3aa","target":"e2e","conclusion":"success","minutes":1.18,"failed_step":null,"tests_total":63,"tests_failed":0}

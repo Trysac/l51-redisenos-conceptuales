@@ -1,0 +1,229 @@
+{
+  "schema": "project-release.v1",
+  "repo": "Trysac/l51-redisenos-conceptuales",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "date": "2026-11-21",
+  "url": null,
+  "screenshots": [
+    "apps/site/src/assets/screens/trekking-before-desktop.jpg",
+    "apps/site/src/assets/screens/trekking-after-desktop.jpg",
+    "apps/site/src/assets/screens/contable-after-mobile.jpg"
+  ],
+  "metrics": {
+    "generated_at": "2026-11-21",
+    "cases": {
+      "contable": {
+        "mobile": {
+          "composite": {
+            "before": 67,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 9163,
+            "after": 753,
+            "improvement_pct": 92
+          },
+          "weight_kb": {
+            "before": 1604.3,
+            "after": 58.8,
+            "improvement_pct": 96
+          },
+          "requests": {
+            "before": 5,
+            "after": 8
+          },
+          "axe_rules": {
+            "before": 4,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:14:12.064Z"
+        },
+        "desktop": {
+          "composite": {
+            "before": 72,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 1573,
+            "after": 326,
+            "improvement_pct": 79
+          },
+          "weight_kb": {
+            "before": 1604.3,
+            "after": 57.8,
+            "improvement_pct": 96
+          },
+          "requests": {
+            "before": 5,
+            "after": 8
+          },
+          "axe_rules": {
+            "before": 4,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:14:40.369Z"
+        }
+      },
+      "trekking": {
+        "mobile": {
+          "composite": {
+            "before": 54,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 78319,
+            "after": 1431,
+            "improvement_pct": 98
+          },
+          "weight_kb": {
+            "before": 13582.7,
+            "after": 72.1,
+            "improvement_pct": 99
+          },
+          "requests": {
+            "before": 11,
+            "after": 12
+          },
+          "axe_rules": {
+            "before": 2,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:15:59.735Z"
+        },
+        "desktop": {
+          "composite": {
+            "before": 54,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 7952,
+            "after": 365,
+            "improvement_pct": 95
+          },
+          "weight_kb": {
+            "before": 13582.7,
+            "after": 73.4,
+            "improvement_pct": 99
+          },
+          "requests": {
+            "before": 11,
+            "after": 12
+          },
+          "axe_rules": {
+            "before": 2,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:16:26.009Z"
+        }
+      },
+      "cafe": {
+        "mobile": {
+          "composite": {
+            "before": 69,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 9622,
+            "after": 754,
+            "improvement_pct": 92
+          },
+          "weight_kb": {
+            "before": 1677.3,
+            "after": 93.4,
+            "improvement_pct": 94
+          },
+          "requests": {
+            "before": 6,
+            "after": 20
+          },
+          "axe_rules": {
+            "before": 1,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:17:45.106Z"
+        },
+        "desktop": {
+          "composite": {
+            "before": 74,
+            "after": 100
+          },
+          "lcp_ms": {
+            "before": 1662,
+            "after": 424,
+            "improvement_pct": 74
+          },
+          "weight_kb": {
+            "before": 1677.3,
+            "after": 93.4,
+            "improvement_pct": 94
+          },
+          "requests": {
+            "before": 6,
+            "after": 20
+          },
+          "axe_rules": {
+            "before": 1,
+            "after": 0
+          },
+          "lighthouse_after": {
+            "performance": 100,
+            "accessibility": 100,
+            "best_practices": 100,
+            "seo": 100
+          },
+          "measured_at": "2026-11-21T07:18:12.794Z"
+        }
+      }
+    },
+    "build_seconds": {
+      "assets": 0.3,
+      "site": 4.3,
+      "before": 1.2,
+      "cafe": 7
+    },
+    "tests": {
+      "unit": 127,
+      "e2e": 63,
+      "coverage_lines_pct": 100
+    },
+    "seeded_defects": {
+      "listed": 12,
+      "detected": 12
+    }
+  },
+  "text": {
+    "es": "Tres rediseños de sitios web medidos con la misma auditoría reproducible (Lighthouse, axe, Core Web Vitals): de 54 a 100/100 en móvil, con PDF por caso.",
+    "en": "Three website redesigns measured with one reproducible audit (Lighthouse, axe, Core Web Vitals): from as low as 54 to 100/100 on mobile, with a PDF report per case."
+  }
+}

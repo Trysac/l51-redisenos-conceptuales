@@ -46,6 +46,8 @@ const es = {
   'notfound.back': 'Volver al inicio',
   'footer.repo': 'Código fuente',
   'footer.made': 'Auditoría reproducible con pnpm audit:site. Licencia MIT.',
+  'footer.licenses': 'Licencias y créditos',
+  'footer.a11y': 'Declaración de accesibilidad',
 } as const;
 
 export type Key = keyof typeof es;
@@ -93,6 +95,8 @@ const en: Record<Key, string> = {
   'notfound.back': 'Back to home',
   'footer.repo': 'Source code',
   'footer.made': 'Reproducible audit with pnpm audit:site. MIT license.',
+  'footer.licenses': 'Licenses and credits',
+  'footer.a11y': 'Accessibility statement',
 };
 
 export const dictionaries: Record<Locale, Record<Key, string>> = { es, en };

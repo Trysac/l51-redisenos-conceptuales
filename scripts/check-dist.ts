@@ -1,10 +1,10 @@
 /**
- * Post-build gate over dist/ (common sheet §6 and §8, ADR 0008):
+ * Post-build gate over dist/ (common sheet §6 and §8; reused from L55, ADR 0005):
  *  - HTML validity (html-validate, 0 errors) and no inline style attributes
  *  - CSP: every inline <script>/<style> hashed in the page's meta CSP; scripts only from 'self'
  *  - external links carry rel="noopener noreferrer"; internal links resolve to a file in dist/
- *  - weight budgets: HTML+CSS < 50 KB gz per page; JS < 30 KB gz on catalog pages, < 25 KB on the
- *    cart page, < 120 KB on other island pages
+ *  - weight budgets: HTML+CSS < 50 KB gz per page; JS < 30 KB gz on pages without an island; case 3
+ *    (L55's storefront) keeps L55's own limits: < 25 KB on the cart, < 120 KB on other island pages
  * Writes .cache/dist-report.json (weights per page type) and .cache/external-links.txt.
  */
 import { createHash } from 'node:crypto';
@@ -15,7 +15,7 @@ import { HtmlValidate, FileSystemConfigLoader } from 'html-validate';
 
 const dist = resolve(process.argv[2] ?? 'dist');
 if (!existsSync(dist)) {
-  console.error('check-dist: dist/ missing, run pnpm build:showcase');
+  console.error('check-dist: dist/ missing, run pnpm build');
   process.exit(1);
 }
 
@@ -26,13 +26,11 @@ function walk(dir: string): string[] {
   });
 }
 const files = walk(dist);
-// The aged "before" sites fail on purpose (ADR 0001); case 3 is L55's build, gated in L55 itself.
+// The aged "before" sites fail on purpose (ADR 0001). Case 3 (L55's build) is gated here too
+// (review A10), except L55's CMS under admin/, which is not part of the redesign.
 const htmlFiles = files.filter(
   (f) =>
-    f.endsWith('.html') &&
-    !f.includes(`${sep}admin${sep}`) &&
-    !f.includes(`${sep}antes${sep}`) &&
-    !f.includes(`${sep}cafe${sep}despues${sep}`),
+    f.endsWith('.html') && !f.includes(`${sep}admin${sep}`) && !f.includes(`${sep}antes${sep}`),
 );
 const problems: string[] = [];
 const external = new Set<string>();
@@ -153,7 +151,7 @@ for (const file of htmlFiles) {
   const htmlGz = gz(html);
   const type =
     rel
-      .replace(/^(cafe|pranika)\/(es|en)\//, '')
+      .replace(/^demos\/[^/]+\/despues\/(es|en)\//, '')
       .replace(/\/[^/]+\/index\.html$/, '/:slug')
       .replace(/index\.html$/, '') || 'root';
   report[rel] = {

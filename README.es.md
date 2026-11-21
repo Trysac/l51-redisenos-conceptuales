@@ -10,11 +10,15 @@
 
 ## Los tres casos (móvil, medido el 2026-11-21)
 
+<!-- figures:es -->
+
 | Caso                           | Puntaje compuesto | LCP                       | Peso transferido           | Reglas axe incumplidas |
 | ------------------------------ | ----------------- | ------------------------- | -------------------------- | ---------------------- |
-| Estudio contable, Lima         | 67 → 100          | 9,094 → 750 ms (+92 %)    | 1,604.1 → 58.8 KB (+96 %)  | 4 → 0                  |
-| Agencia de trekking, Cusco     | 51 → 100          | 78,307 → 1,427 ms (+98 %) | 13,582.6 → 72.1 KB (+99 %) | 2 → 0                  |
-| Exportador de café (sobre L55) | 67 → 100          | 9,624 → 753 ms (+92 %)    | 1,677.1 → 93.4 KB (+94 %)  | 1 → 0                  |
+| Estudio contable, Lima         | 67 → 100          | 9,163 → 753 ms (+92 %)    | 1,604.3 → 58.8 KB (+96 %)  | 4 → 0                  |
+| Agencia de trekking, Cusco     | 54 → 100          | 78,319 → 1,431 ms (+98 %) | 13,582.7 → 72.1 KB (+99 %) | 2 → 0                  |
+| Exportador de café (sobre L55) | 69 → 100          | 9,622 → 754 ms (+92 %)    | 1,677.3 → 93.4 KB (+94 %)  | 1 → 0                  |
+
+<!-- /figures:es -->
 
 ## Qué hay dentro
 

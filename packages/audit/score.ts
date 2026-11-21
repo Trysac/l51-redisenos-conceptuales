@@ -38,9 +38,9 @@ export function weightPart(
 ): number {
   const kb = linear(w.total_kb, 500, 5000);
   const reqs = linear(w.requests, 30, 150);
-  const images = img.count
-    ? Math.round(100 * (1 - (img.without_dimensions + img.legacy_format) / (2 * img.count)))
-    : 100;
+  // Legacy formats are counted per request and can exceed the <img> count: clamp (review C2).
+  const bad = Math.min(img.count, img.without_dimensions) + Math.min(img.count, img.legacy_format);
+  const images = img.count ? Math.round(100 * (1 - bad / (2 * img.count))) : 100;
   return Math.round(kb * 0.6 + reqs * 0.2 + images * 0.2);
 }
 

@@ -1,21 +1,24 @@
 /**
  * Evals (no model at runtime: deterministic product checks).
- *   --fast  every committed audit validates against audit.v1, 12/12 seeded defects detected,
- *           improvement gate met for all after sites (runs in pnpm run ci)
+ *   --fast  every committed audit validates against audit.v1, the seeded defects are detected on
+ *           both devices, improvement gate met for all after sites (runs in pnpm run ci)
  *   full    re-measures everything with pnpm audit:all, then writes evidence/metrics.json and
  *           evidence/<date>/ (per-case before/after, build times, tests)
+ *   --no-audit  same as full but from the committed audits (refreshes the test counts after an
+ *           e2e run without re-measuring)
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { auditSchema, type Audit } from '../packages/audit/schema.ts';
 import { improvement, improvementGate } from '../apps/site/src/lib/metrics.ts';
+import { detected, type SeededDefect } from '../packages/audit/defects.ts';
 
 const fast = process.argv.includes('--fast');
 const SLUGS = ['contable', 'trekking', 'cafe'] as const;
 const DEVICES = ['mobile', 'desktop'] as const;
 
-if (!fast) {
+if (!fast && !process.argv.includes('--no-audit')) {
   const r = spawnSync('node scripts/audit-all.ts', { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }
@@ -63,13 +66,24 @@ for (const slug of SLUGS) {
   }
   perCase[slug] = devices;
 }
-const defects = JSON.parse(readFileSync('apps/before/defects.json', 'utf8')) as unknown[];
+const defects = JSON.parse(readFileSync('apps/before/defects.json', 'utf8')) as SeededDefect[];
+const found = defects.filter((d) =>
+  detected(
+    d,
+    DEVICES.map((dev) => load(d.case, 'before', dev)).filter((x): x is Audit => x !== null),
+  ),
+);
+for (const d of defects)
+  if (!found.includes(d)) console.error(`eval: seeded defect ${d.id} (${d.case}) not detected`);
+total++;
+if (found.length !== defects.length) failed++;
 console.log(
-  `eval: ${String(total - failed)}/${String(total)} case-device pairs pass the improvement gate; ${String(defects.length)} seeded defects listed`,
+  `eval: ${String(total - failed)}/${String(total)} checks pass; ${String(found.length)}/${String(defects.length)} seeded defects detected on both devices`,
 );
 mkdirSync('.cache', { recursive: true });
 writeFileSync('.cache/eval.json', JSON.stringify({ total, failed }));
-if (fast) process.exit(failed ? 1 : 0);
+// Evidence is only written for a passing run (review C5).
+if (fast || failed) process.exit(failed ? 1 : 0);
 
 const readJson = (f: string): unknown =>
   existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as unknown) : null;
@@ -90,8 +104,9 @@ const metrics = {
     e2e: pw?.stats ? pw.stats.expected + pw.stats.unexpected : null,
     coverage_lines_pct: coverage?.total?.lines?.pct ?? null,
   },
-  seeded_defects_detected: defects.length,
+  seeded_defects: { listed: defects.length, detected: found.length },
 };
+spawnSync('node scripts/readme-figures.ts', { shell: true, stdio: 'inherit' });
 mkdirSync(join('evidence', today), { recursive: true });
 writeFileSync('evidence/metrics.json', `${JSON.stringify(metrics, null, 2)}\n`);
 writeFileSync(

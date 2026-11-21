@@ -1,12 +1,14 @@
 /**
- * Local validation runner (portfolio protocol §3.4, ADR 0005). `make <target>` and
+ * Local validation runner (portfolio protocol §3.4; reused from L55, ADR 0005). `make <target>` and
  * `pnpm <target>` both end here, so the devlog line is written the same way on every machine.
  *
- *   node scripts/task.ts ci     lint, format, types, unit tests + coverage, contracts, build,
- *                               dist checks (CSP, HTML, budgets, links), security, fast evals
- *   node scripts/task.ts e2e    Playwright + axe + keyboard + visual against the showcase build
- *   node scripts/task.ts eval   full evals (goldens, build time 50/500/2000, steps to order)
- *   node scripts/task.ts load   Lighthouse CI (mobile, 3 runs, median) against the showcase build
+ *   node scripts/task.ts ci     format, lint, tokens, types, unit tests + coverage, contracts, build,
+ *                               dist checks (CSP, HTML, budgets, links), integrity, README figures,
+ *                               manifest, dead code, secrets, dependency audit, fast evals
+ *   node scripts/task.ts e2e    Playwright + axe on every route, keyboard and form flows
+ *   node scripts/task.ts eval   re-audits everything, checks the improvement gate, writes evidence/
+ *   node scripts/task.ts load   re-audits the after sites (3 Lighthouse runs, median) into
+ *                               .cache/audits-load/ (committed audits untouched)
  *
  * Each run appends one line to devlog/ci.jsonl and stops at the first failing step.
  */
@@ -54,10 +56,15 @@ const steps: Record<Target, Step[]> = {
       cmd: 'vitest run tests/unit/site.test.ts tests/unit/defects.test.ts',
       requires: 'scripts/build-all.ts',
     },
+    {
+      name: 'figures',
+      cmd: 'node scripts/readme-figures.ts --check',
+      requires: 'scripts/readme-figures.ts',
+    },
     { name: 'manifest', cmd: 'python -I scripts/validate-manifest.py', requires: 'portfolio.yaml' },
     { name: 'deadcode', cmd: 'knip --no-progress', requires: 'apps/site/astro.config.ts' },
     { name: 'secrets', cmd: 'gitleaks git --no-banner --redact .' },
-    ...(skipSecurity ? [] : [{ name: 'audit', cmd: 'pnpm audit --audit-level high --prod' }]),
+    ...(skipSecurity ? [] : [{ name: 'audit', cmd: 'pnpm audit --audit-level high' }]),
     { name: 'eval-fast', cmd: 'node scripts/eval.ts --fast', requires: 'scripts/eval.ts' },
   ],
   e2e: [
@@ -67,7 +74,10 @@ const steps: Record<Target, Step[]> = {
   eval: [{ name: 'eval', cmd: 'node scripts/eval.ts' }],
   load: [
     { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
-    { name: 'lighthouse', cmd: 'node scripts/audit-all.ts --only after --no-shots' },
+    {
+      name: 'lighthouse',
+      cmd: 'node scripts/audit-all.ts --only after --no-shots --out .cache/audits-load',
+    },
   ],
 };
 
@@ -127,6 +137,7 @@ for (const step of steps[target]) {
   console.log(`\n▶ ${target}:${step.name}  ${step.cmd}`);
   const env = { ...process.env };
   if (step.name === 'e2e') env.PLAYWRIGHT_JSON_OUTPUT_NAME = '.cache/playwright.json';
+  if (step.name === 'integrity') env.INTEGRITY_REQUIRED = '1';
   const r = spawnSync(step.cmd, { shell: true, stdio: 'inherit', env });
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   if (r.status !== 0) {

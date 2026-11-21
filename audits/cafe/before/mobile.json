@@ -2,9 +2,10 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/cafe/antes/",
   "device": "mobile",
-  "measured_at": "2026-11-21T06:35:24.062Z",
+  "measured_at": "2026-11-21T07:16:52.229Z",
   "tool": {
     "lighthouse": "13.6.0",
+    "lighthouse_runs": 3,
     "playwright": "1.65.1",
     "axe": "4.14.1"
   },
@@ -12,16 +13,16 @@
     "performance": 74,
     "accessibility": 87,
     "best_practices": 92,
-    "seo": 58
+    "seo": 92
   },
   "vitals": {
-    "lcp_ms": 9624,
+    "lcp_ms": 9622,
     "cls": 0,
-    "tbt_ms": 30,
-    "fcp_ms": 1604
+    "tbt_ms": 11,
+    "fcp_ms": 1583
   },
   "weight": {
-    "total_kb": 1677.1,
+    "total_kb": 1677.3,
     "requests": 6,
     "by_type": {
       "document": {
@@ -49,7 +50,7 @@
         "requests": 0
       },
       "other": {
-        "kb": 3.7,
+        "kb": 3.9,
         "requests": 1
       }
     }
@@ -133,12 +134,12 @@
     "external_hosts": []
   },
   "composite": {
-    "score": 67,
+    "score": 69,
     "parts": {
       "performance": 74,
       "accessibility": 87,
       "weight": 74,
-      "seo": 46,
+      "seo": 59,
       "privacy": 0,
       "best_practices": 92
     }

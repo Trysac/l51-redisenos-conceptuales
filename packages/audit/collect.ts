@@ -78,10 +78,19 @@ interface LhRequest {
   resourceSize?: number;
 }
 
-async function runLighthouse(url: string, device: 'mobile' | 'desktop') {
+/** Lighthouse runs per audit; the median run by performance score is kept (review A3). */
+export const LIGHTHOUSE_RUNS = Number(process.env.AUDIT_RUNS ?? 3);
+
+export function medianIndex(scores: readonly number[]): number {
+  const order = scores.map((s, i) => [s, i] as const).sort((a, b) => a[0] - b[0]);
+  return order[Math.floor((order.length - 1) / 2)]?.[1] ?? 0;
+}
+
+async function runLighthouseOnce(url: string, device: 'mobile' | 'desktop') {
+  // Chromium keeps its sandbox on: audited pages may be third-party sites (review S2).
   const chrome = await chromeLauncher.launch({
     chromePath: chromium.executablePath(),
-    chromeFlags: ['--headless=new', '--no-sandbox'],
+    chromeFlags: ['--headless=new'],
   });
   try {
     const result = await lighthouse(
@@ -90,10 +99,24 @@ async function runLighthouse(url: string, device: 'mobile' | 'desktop') {
       device === 'desktop' ? desktopConfig : undefined,
     );
     if (!result) throw new Error(`Lighthouse returned no result for ${url}`);
-    return result.lhr;
+    const lhr = result.lhr;
+    // A failed load still yields an LHR full of zeros: refuse it (review C3).
+    if (lhr.runtimeError) throw new Error(`Lighthouse failed on ${url}: ${lhr.runtimeError.code}`);
+    if (lhr.categories.performance?.score == null)
+      throw new Error(`Lighthouse could not score performance on ${url}`);
+    return lhr;
   } finally {
     chrome.kill();
   }
+}
+
+async function runLighthouse(url: string, device: 'mobile' | 'desktop') {
+  const runs = [];
+  for (let i = 0; i < Math.max(1, LIGHTHOUSE_RUNS); i++)
+    runs.push(await runLighthouseOnce(url, device));
+  const pick = runs[medianIndex(runs.map((r) => r.categories.performance?.score ?? 0))];
+  if (!pick) throw new Error(`no Lighthouse run for ${url}`);
+  return { lhr: pick, runs: runs.length };
 }
 
 async function domChecks(page: Page, url: string) {
@@ -178,7 +201,7 @@ async function findNear(pageUrl: string, file: string): Promise<boolean> {
 }
 
 export async function collect(url: string, device: 'mobile' | 'desktop'): Promise<Audit> {
-  const lhr = await runLighthouse(url, device);
+  const { lhr, runs } = await runLighthouse(url, device);
   const cat = (k: string) => Math.round((lhr.categories[k]?.score ?? 0) * 100);
   const num = (k: string) => Math.round((lhr.audits[k]?.numericValue ?? 0) * 1000) / 1000;
   const requests = (
@@ -199,7 +222,7 @@ export async function collect(url: string, device: 'mobile' | 'desktop'): Promis
     (r) => /image\/(jpeg|png|gif|bmp)/.test(r.mimeType ?? '') && (r.transferSize ?? 0) > 10 * 1024,
   ).length;
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ chromiumSandbox: true });
   try {
     const context = await browser.newContext(
       device === 'mobile' ? devices['Pixel 7'] : { viewport: { width: 1366, height: 900 } },
@@ -208,6 +231,8 @@ export async function collect(url: string, device: 'mobile' | 'desktop'): Promis
     const seen: string[] = [];
     page.on('request', (r) => seen.push(r.url()));
     const response = await page.goto(url, { waitUntil: 'networkidle' });
+    if (!response?.ok())
+      throw new Error(`audit: ${url} answered ${String(response?.status() ?? 'nothing')}`);
     await page.waitForTimeout(500);
     const dom = await domChecks(page, url);
     const axe = await new AxeBuilder({ page })
@@ -220,7 +245,7 @@ export async function collect(url: string, device: 'mobile' | 'desktop'): Promis
       http_only: c.httpOnly,
       days: c.expires > 0 ? Math.round((c.expires * 1000 - Date.now()) / 86_400_000) : -1,
     }));
-    const headerCsp = (response?.headers()['content-security-policy'] ?? '').toLowerCase();
+    const headerCsp = (response.headers()['content-security-policy'] ?? '').toLowerCase();
     const count = (impact: string) => axe.violations.filter((v) => v.impact === impact).length;
     const origin = new URL(url).origin;
 
@@ -231,6 +256,7 @@ export async function collect(url: string, device: 'mobile' | 'desktop'): Promis
       measured_at: new Date().toISOString(),
       tool: {
         lighthouse: lhr.lighthouseVersion,
+        lighthouse_runs: runs,
         playwright: version('@playwright/test'),
         axe: axe.testEngine.version,
       },

@@ -2,12 +2,15 @@
 import Showcase from '../../layouts/Showcase.astro';
 import { REPO_URL, asLocale, t } from '../../i18n/index.ts';
 import { WEIGHTS } from '../../../../../packages/audit/score.ts';
+import defects from '../../../../before/defects.json';
 
 export function getStaticPaths() {
   return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
 }
 const locale = asLocale(Astro.params.locale);
 const es = locale === 'es';
+// The count comes from the defect list itself, never typed (review C12).
+const n = String(defects.length);
 const labels: Record<keyof typeof WEIGHTS, [string, string]> = {
   performance: ['Rendimiento (Lighthouse)', 'Performance (Lighthouse)'],
   accessibility: ['Accesibilidad (Lighthouse y axe)', 'Accessibility (Lighthouse and axe)'],
@@ -91,8 +94,8 @@ const labels: Record<keyof typeof WEIGHTS, [string, string]> = {
     <h2>{es ? 'Los sitios «antes»' : 'The "before" sites'}</h2>
     <p>
       {es
-        ? 'Son reconstrucciones ficticias al estilo de 2015 con 12 defectos sembrados a propósito (sin red ni rastreadores reales). Una prueba automática verifica que la auditoría detecta los 12 y que ninguno sigue en los sitios «después».'
-        : 'They are fictitious 2015-style reconstructions with 12 deliberately seeded defects (no network, no real trackers). An automated test checks that the audit detects all 12 and that none remains in the "after" sites.'}
+        ? `Son reconstrucciones ficticias al estilo de 2015 con ${n} defectos sembrados a propósito (sin red ni rastreadores reales). Una prueba automática verifica que la auditoría detecta los ${n}, en móvil y escritorio, y que ninguno sigue en los sitios «después».`
+        : `They are fictitious 2015-style reconstructions with ${n} deliberately seeded defects (no network, no real trackers). An automated test checks that the audit detects all ${n}, on mobile and desktop, and that none remains in the "after" sites.`}
     </p>
     <h2>{es ? 'Reproducirlo' : 'Reproduce it'}</h2>
     <pre class="message">corepack pnpm install{'\n'}corepack pnpm audit:site https://example.com/ --device both --pdf</pre>
