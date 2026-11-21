@@ -1,0 +1,479 @@
+{
+  "$id": "https://github.com/Trysac/l51-redisenos-conceptuales/schemas/audit.v1.json",
+  "title": "audit.v1",
+  "description": "One audit of one URL on one device (pnpm audit:site). Shared with mC001.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "audit.v1"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "device": {
+      "type": "string",
+      "enum": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    "measured_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "lighthouse": {
+          "type": "string"
+        },
+        "playwright": {
+          "type": "string"
+        },
+        "axe": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lighthouse",
+        "playwright",
+        "axe"
+      ],
+      "additionalProperties": false
+    },
+    "lighthouse": {
+      "type": "object",
+      "properties": {
+        "performance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "accessibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "best_practices": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "seo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "performance",
+        "accessibility",
+        "best_practices",
+        "seo"
+      ],
+      "additionalProperties": false
+    },
+    "vitals": {
+      "type": "object",
+      "properties": {
+        "lcp_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cls": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tbt_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fcp_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "lcp_ms",
+        "cls",
+        "tbt_ms",
+        "fcp_ms"
+      ],
+      "additionalProperties": false
+    },
+    "weight": {
+      "type": "object",
+      "properties": {
+        "total_kb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "by_type": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "document",
+              "script",
+              "stylesheet",
+              "image",
+              "font",
+              "media",
+              "other"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "kb": {
+                "type": "number",
+                "minimum": 0
+              },
+              "requests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kb",
+              "requests"
+            ],
+            "additionalProperties": false
+          },
+          "required": [
+            "document",
+            "script",
+            "stylesheet",
+            "image",
+            "font",
+            "media",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "total_kb",
+        "requests",
+        "by_type"
+      ],
+      "additionalProperties": false
+    },
+    "images": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "without_dimensions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "legacy_format": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "largest_kb": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "count",
+        "without_dimensions",
+        "legacy_format",
+        "largest_kb"
+      ],
+      "additionalProperties": false
+    },
+    "a11y": {
+      "type": "object",
+      "properties": {
+        "violations": {
+          "type": "object",
+          "properties": {
+            "critical": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "serious": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "moderate": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "minor": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "critical",
+            "serious",
+            "moderate",
+            "minor"
+          ],
+          "additionalProperties": false
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "nodes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "impact",
+              "nodes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "alt_missing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "alt_generic": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "violations",
+        "rules",
+        "alt_missing",
+        "alt_generic"
+      ],
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "trackers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "cookies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "secure": {
+                "type": "boolean"
+              },
+              "same_site": {
+                "type": "string"
+              },
+              "http_only": {
+                "type": "boolean"
+              },
+              "days": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "secure",
+              "same_site",
+              "http_only",
+              "days"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "insecure_cookies": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "trackers",
+        "cookies",
+        "insecure_cookies"
+      ],
+      "additionalProperties": false
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "boolean"
+        },
+        "viewport": {
+          "type": "boolean"
+        },
+        "lang": {
+          "type": "boolean"
+        },
+        "hreflang": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "json_ld": {
+          "type": "object",
+          "properties": {
+            "blocks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "blocks",
+            "valid",
+            "types"
+          ],
+          "additionalProperties": false
+        },
+        "sitemap": {
+          "type": "boolean"
+        },
+        "llms_txt": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "viewport",
+        "lang",
+        "hreflang",
+        "json_ld",
+        "sitemap",
+        "llms_txt"
+      ],
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "csp": {
+          "type": "boolean"
+        },
+        "insecure_references": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "external_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "csp",
+        "insecure_references",
+        "external_hosts"
+      ],
+      "additionalProperties": false
+    },
+    "composite": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "parts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "required": [
+        "score",
+        "parts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "url",
+    "device",
+    "measured_at",
+    "tool",
+    "lighthouse",
+    "vitals",
+    "weight",
+    "images",
+    "a11y",
+    "privacy",
+    "seo",
+    "security",
+    "composite"
+  ],
+  "additionalProperties": false
+}
