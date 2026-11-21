@@ -1,0 +1,12 @@
+# Trigger scenarios (doc 00 §5.11). See evals/skills/run_trigger_evals.py.
+skill: pitch-and-naming
+should_trigger:
+  - Find a proper commercial name for this project and check it is not taken on GitHub.
+  - Fill docs/pitch.md with a tagline, elevator pitch and three proofs from the evidence.
+  - Draft the LinkedIn launch post for the triage engine.
+  - Our tagline is 18 words; tighten the positioning and the README hero copy.
+should_not_trigger:
+  - Write an ADR about choosing Astro for the site.
+  - Generate the SBOM for the release.
+  - Rename the Python package from app to triage_engine.
+  - Update the user guide glossary.

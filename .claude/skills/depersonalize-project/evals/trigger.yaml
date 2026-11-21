@@ -1,0 +1,12 @@
+# Trigger scenarios (doc 00 §5.11). See evals/skills/run_trigger_evals.py.
+skill: depersonalize-project
+should_trigger:
+  - I built this routing tool at my previous employer; turn it into a generic version I can publish in my portfolio.
+  - Remove every client name, internal URL and real record from this repo so it can go public.
+  - Sanitize this repository and its git history before I open it to everyone.
+  - Make a white-label copy of the invoicing project with a fictitious company and synthetic data.
+should_not_trigger:
+  - Scaffold a new python project from the portfolio template.
+  - Rotate the gateway virtual key for the dev environment.
+  - Rename the module billing_core to invoicing in the imports.
+  - Write the elevator pitch for this project.

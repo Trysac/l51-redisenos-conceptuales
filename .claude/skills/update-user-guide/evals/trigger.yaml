@@ -1,0 +1,12 @@
+# Trigger scenarios (doc 00 §5.11). See evals/skills/run_trigger_evals.py.
+skill: update-user-guide
+should_trigger:
+  - I added an approval step before refunds are sent; update the user manual so operators know how to approve or reject.
+  - Refresh docs/user-guide for everything that changed since v0.4.0.
+  - Write the "When something fails" section of the user guide from the new error messages.
+  - The settings page got two new options; document them for administrators.
+should_not_trigger:
+  - Write the LinkedIn launch post for this project.
+  - Record an ADR about moving the queue to Redis.
+  - Fix the typo in the function name parse_reqest.
+  - Run the demo and check the traces.

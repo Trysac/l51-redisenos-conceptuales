@@ -1,0 +1,12 @@
+# Trigger scenarios (doc 00 §5.11). See evals/skills/run_trigger_evals.py.
+skill: run-evals-and-update-baseline
+should_trigger:
+  - Run the evals and tell me whether task success dropped against the baseline.
+  - The eval gate failed on my pull request; explain which metric regressed.
+  - The new prompt scores better on two runs; promote those results to the baseline.
+  - Compare today's eval summary with docs/evaluation/baseline.json and the thresholds.
+should_not_trigger:
+  - Run the unit tests of the domain layer.
+  - Start the platform and check the dashboards show traces.
+  - Write the FAQ section of the user guide.
+  - Tag release 1.0.0 and attach the evidence.

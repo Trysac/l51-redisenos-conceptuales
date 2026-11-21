@@ -1,0 +1,151 @@
+/**
+ * Local validation runner (portfolio protocol §3.4, ADR 0005). `make <target>` and
+ * `pnpm <target>` both end here, so the devlog line is written the same way on every machine.
+ *
+ *   node scripts/task.ts ci     lint, format, types, unit tests + coverage, contracts, build,
+ *                               dist checks (CSP, HTML, budgets, links), security, fast evals
+ *   node scripts/task.ts e2e    Playwright + axe + keyboard + visual against the showcase build
+ *   node scripts/task.ts eval   full evals (goldens, build time 50/500/2000, steps to order)
+ *   node scripts/task.ts load   Lighthouse CI (mobile, 3 runs, median) against the showcase build
+ *
+ * Each run appends one line to devlog/ci.jsonl and stops at the first failing step.
+ */
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+
+type Target = 'ci' | 'e2e' | 'eval' | 'load';
+interface Step {
+  name: string;
+  cmd: string;
+  optional?: boolean;
+  /** Skip (and say so) while this file does not exist yet: lets early blocks validate what exists. */
+  requires?: string;
+}
+
+const target = process.argv[2] as Target | undefined;
+const skipSecurity = process.env.CI_SKIP_NETWORK === '1';
+
+const steps: Record<Target, Step[]> = {
+  ci: [
+    { name: 'format', cmd: 'prettier --check .' },
+    { name: 'lint', cmd: 'eslint . --max-warnings 0' },
+    { name: 'tokens', cmd: 'node packages/tokens/build.ts --check' },
+    {
+      name: 'types',
+      cmd: 'astro sync && astro check --minimumSeverity warning && tsc -p tsconfig.scripts.json',
+    },
+    {
+      name: 'unit',
+      cmd: 'vitest run --coverage --reporter=default --reporter=json --outputFile.json=.cache/vitest.json',
+    },
+    {
+      name: 'contracts',
+      cmd: 'node scripts/export-schemas.ts --check && node scripts/catalog-check.ts',
+    },
+    { name: 'build', cmd: 'node scripts/build-showcase.ts', requires: 'scripts/build-showcase.ts' },
+    { name: 'dist', cmd: 'node scripts/check-dist.ts', requires: 'scripts/check-dist.ts' },
+    { name: 'manifest', cmd: 'python -I scripts/validate-manifest.py' },
+    { name: 'deadcode', cmd: 'knip --no-progress', requires: 'scripts/check-dist.ts' },
+    { name: 'secrets', cmd: 'gitleaks git --no-banner --redact .' },
+    ...(skipSecurity ? [] : [{ name: 'audit', cmd: 'pnpm audit --audit-level high --prod' }]),
+    { name: 'eval-fast', cmd: 'node scripts/eval.ts --fast', requires: 'scripts/eval.ts' },
+  ],
+  e2e: [
+    { name: 'build', cmd: 'node scripts/build-showcase.ts --if-missing' },
+    { name: 'e2e', cmd: 'playwright test --workers=1 --reporter=list,json' },
+  ],
+  eval: [{ name: 'eval', cmd: 'node scripts/eval.ts' }],
+  load: [
+    { name: 'build', cmd: 'node scripts/build-showcase.ts --if-missing' },
+    { name: 'lighthouse', cmd: 'node scripts/lighthouse.ts' },
+  ],
+};
+
+if (!target || !(target in steps)) {
+  console.error(`usage: node scripts/task.ts <${Object.keys(steps).join('|')}>`);
+  process.exit(2);
+}
+
+function git(args: string): string {
+  const r = spawnSync(`git ${args}`, { shell: true, encoding: 'utf8' });
+  return r.status === 0 ? r.stdout.trim() : 'unknown';
+}
+
+function isoLima(d: Date): string {
+  const shifted = new Date(d.getTime() - 5 * 3600_000);
+  return shifted.toISOString().replace(/\.\d{3}Z$/, '-05:00');
+}
+
+function testCounts(): { total: number | null; failed: number | null } {
+  const files: Record<Target, string | null> = {
+    ci: '.cache/vitest.json',
+    e2e: '.cache/playwright.json',
+    eval: '.cache/eval.json',
+    load: null,
+  };
+  const file = files[target as Target];
+  if (!file || !existsSync(file)) return { total: null, failed: null };
+  try {
+    const j = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    if (typeof j.numTotalTests === 'number') {
+      return { total: j.numTotalTests, failed: Number(j.numFailedTests ?? 0) };
+    }
+    const stats = j.stats as { expected?: number; unexpected?: number; flaky?: number } | undefined;
+    if (stats) {
+      const failed = stats.unexpected ?? 0;
+      return { total: (stats.expected ?? 0) + failed + (stats.flaky ?? 0), failed };
+    }
+    if (typeof j.total === 'number') return { total: j.total, failed: Number(j.failed ?? 0) };
+  } catch {
+    /* unreadable report: counts stay null */
+  }
+  return { total: null, failed: null };
+}
+
+mkdirSync('.cache', { recursive: true });
+const started = Date.now();
+let failedStep: string | null = null;
+const skipped: string[] = [];
+for (const step of steps[target]) {
+  if (step.requires && !existsSync(step.requires)) {
+    console.log(`
+- ${target}:${step.name} skipped: ${step.requires} not implemented yet`);
+    skipped.push(step.name);
+    continue;
+  }
+  const t0 = Date.now();
+  console.log(`\n▶ ${target}:${step.name}  ${step.cmd}`);
+  const env = { ...process.env };
+  if (step.name === 'e2e') env.PLAYWRIGHT_JSON_OUTPUT_NAME = '.cache/playwright.json';
+  const r = spawnSync(step.cmd, { shell: true, stdio: 'inherit', env });
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  if (r.status !== 0) {
+    console.error(`✗ ${target}:${step.name} failed after ${secs}s`);
+    if (!step.optional) {
+      failedStep = step.name;
+      break;
+    }
+  } else {
+    console.log(`✓ ${target}:${step.name} ${secs}s`);
+  }
+}
+
+const minutes = Math.round(((Date.now() - started) / 60000) * 100) / 100;
+const counts = testCounts();
+const line = {
+  schema: 'devlog.v1',
+  type: 'ci',
+  at: isoLima(new Date()),
+  branch: git('rev-parse --abbrev-ref HEAD'),
+  sha: git('rev-parse --short HEAD'),
+  target,
+  conclusion: failedStep ? 'failure' : 'success',
+  minutes,
+  failed_step: failedStep,
+  tests_total: counts.total,
+  tests_failed: counts.failed,
+  ...(skipped.length ? { skipped_steps: skipped } : {}),
+};
+if (process.env.DEVLOG_SKIP !== '1') appendFileSync('devlog/ci.jsonl', JSON.stringify(line) + '\n');
+console.log(`\n${failedStep ? '✗' : '✓'} ${target} ${line.conclusion} in ${minutes} min`);
+process.exit(failedStep ? 1 : 0);

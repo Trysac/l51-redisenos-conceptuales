@@ -1,0 +1,80 @@
+{
+  "name": "l51-redisenos-conceptuales",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three measured website redesigns of fictitious Latin American businesses.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "dev": "astro dev --root apps/site --host 127.0.0.1 --port 25100",
+    "build": "node scripts/build-all.ts",
+    "build:site": "astro build --root apps/site",
+    "check:dist": "node scripts/check-dist.ts",
+    "audit:site": "node packages/audit/cli.ts",
+    "audit:all": "node scripts/audit-all.ts",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "tokens": "node packages/tokens/build.ts",
+    "schemas": "node scripts/export-schemas.ts",
+    "ci": "node scripts/task.ts ci",
+    "e2e": "node scripts/task.ts e2e",
+    "eval": "node scripts/task.ts eval",
+    "lighthouse": "node scripts/task.ts load",
+    "devlog:report": "node scripts/devlog-report.ts",
+    "release": "node scripts/release.ts",
+    "setup:hooks": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/fraunces": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/lora": "5.3.0",
+    "@fontsource/public-sans": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "@vitest/coverage-v8": "5.1.1",
+    "chrome-launcher": "1.2.3",
+    "eslint": "10.15.0",
+    "eslint-plugin-astro": "3.2.1",
+    "eslint-plugin-security": "4.2.1",
+    "fast-check": "4.10.3",
+    "globals": "17.14.0",
+    "html-validate": "11.21.1",
+    "jquery": "1.12.4",
+    "knip": "6.47.0",
+    "lighthouse": "13.6.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.1",
+    "yaml": "2.9.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

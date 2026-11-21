@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "source": "portfolio-platform",
+  "commit": "4a7d394112005c769c8fda4711d59c5140609b9a",
+  "uncommittedChanges": false,
+  "mode": "copy",
+  "hookPython": "python3",
+  "skills": {
+    "depersonalize-project": {
+      "version": "1.0.0",
+      "sha256": "6b3f6fb86304fb382116e648f587c16ad0ef52de4662f89b1021e4ded1ae46c8"
+    },
+    "pitch-and-naming": {
+      "version": "1.0.0",
+      "sha256": "403d8be153342e3df1f7e3d25226135ca3b771b5e004bade7167bf0933184462"
+    },
+    "release-and-evidence": {
+      "version": "1.0.0",
+      "sha256": "3f57996dbef41fa46fb4f82bca67548f87d812268b3a233a931dfdb3ee23c525"
+    },
+    "run-and-verify": {
+      "version": "1.0.0",
+      "sha256": "a8837f967737860eb7daadbdb39dd1c339e0f3fd007b2a67685a3e93c19a4aa4"
+    },
+    "run-evals-and-update-baseline": {
+      "version": "1.0.0",
+      "sha256": "a588c146795e122bc8ef97d4234df55a9f482104f966d2928794b39c3e9aeea7"
+    },
+    "update-user-guide": {
+      "version": "1.0.0",
+      "sha256": "1ec972b52922a6c8271b2bd861144df2de61175131c2e4d45c3e0e08381f2f81"
+    },
+    "write-adr": {
+      "version": "1.0.0",
+      "sha256": "b2a103c48eda3b0867b4d174733c59ab22d52f5b931ad8dc5e58e2183885dfa6"
+    }
+  },
+  "agents": {
+    "eval-runner": {
+      "version": null,
+      "sha256": "94fca72b83d7b3e20e354866e059337c33795df39f501f1290e32f46aebbcfdd"
+    },
+    "reviewer": {
+      "version": null,
+      "sha256": "ece84d588feef37a37efbf3ca22483455a1c5124ac9f16d9848345e5a7b950df"
+    },
+    "security-auditor": {
+      "version": null,
+      "sha256": "f35564c711838f6628974f06336e49bc885ae4ee7289eafd9f021c20632849b2"
+    }
+  },
+  "hooks": {
+    "guard_bash.py": {
+      "sha256": "7455e11cceae9016c397d7119f199e9ec873183ab23bccdbbb3c73fa23e9325b"
+    },
+    "guard_paths.py": {
+      "sha256": "9724f2094fb523b1a4a0b68816c9ad2394ad5cc8d9ea11eff81f37112bd70cd4"
+    },
+    "hooklib.py": {
+      "sha256": "3e403dfe7f8cd60490e471aab8ea8df3164e964a50f8931e5262634029aa8a20"
+    },
+    "post_format.py": {
+      "sha256": "9b782a7dafa119e1d168f33c56d9395d34e11b88958cddda4a4a539f7ffc4f79"
+    },
+    "settings.fragment.json": {
+      "sha256": "71de296fdeb255ff1fe30ed034db902871effdb9a3d98ba1853d2ec81f1d002c"
+    }
+  }
+}
