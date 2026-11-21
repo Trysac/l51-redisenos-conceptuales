@@ -1,0 +1,90 @@
+categories:
+  - id: lotes
+    name: { es: 'Lotes de café verde', en: 'Green coffee lots' }
+    description:
+      {
+        es: 'Precio por saco de 60 kg; elige el Incoterm.',
+        en: 'Price per 60 kg bag; choose the Incoterm.',
+      }
+  - id: muestras
+    name: { es: 'Muestras', en: 'Samples' }
+    description:
+      {
+        es: 'Caja de muestras de 6 lotes para tostar y catar.',
+        en: 'Box of samples from 6 lots to roast and cup.',
+      }
+
+products:
+  - sku: LOTE-AMZ-SHB
+    category: lotes
+    name: { es: 'Amazonas SHB lavado, 84 puntos', en: 'Amazonas SHB washed, 84 points' }
+    description_md:
+      es: 'Caturra y bourbon de 1.800 m en Rodríguez de Mendoza. Notas de panela y cacao. Cosecha 2026.'
+      en: 'Caturra and bourbon from 1,800 m in Rodríguez de Mendoza. Cane sugar and cocoa notes. 2026 harvest.'
+    price_minor: 32000
+    currency: USD
+    variants:
+      - { sku: LOTE-AMZ-SHB-FOB, attrs: { incoterm: 'FOB Callao' } }
+      - { sku: LOTE-AMZ-SHB-CIF-HAM, attrs: { incoterm: 'CIF Hamburgo' }, price_minor: 34500 }
+      - { sku: LOTE-AMZ-SHB-CIF-NYC, attrs: { incoterm: 'CIF Nueva York' }, price_minor: 33800 }
+    images: [sumaq/lot-amazonas.png]
+    image_alt:
+      {
+        es: 'Sacos de yute apilados con sello de Amazonas',
+        en: 'Stacked jute bags stamped Amazonas',
+      }
+    stock_hint: in
+    tags: [lavado, organico]
+  - sku: LOTE-CAJ-NAT
+    category: lotes
+    name: { es: 'Cajamarca natural, 86 puntos', en: 'Cajamarca natural, 86 points' }
+    description_md:
+      es: 'Proceso natural en camas africanas. Frutos rojos y vino. Lote pequeño de 40 sacos.'
+      en: 'Natural process on raised beds. Red fruit and wine. Small lot of 40 bags.'
+    price_minor: 39500
+    currency: USD
+    variants:
+      - { sku: LOTE-CAJ-NAT-FOB, attrs: { incoterm: 'FOB Callao' } }
+      - { sku: LOTE-CAJ-NAT-CIF-HAM, attrs: { incoterm: 'CIF Hamburgo' }, price_minor: 42000 }
+    images: [sumaq/lot-cajamarca.png]
+    image_alt:
+      { es: 'Granos de café secándose en camas elevadas', en: 'Coffee beans drying on raised beds' }
+    stock_hint: low
+    tags: [natural, microlote]
+  - sku: LOTE-JUN-ORG
+    category: lotes
+    name: { es: 'Junín orgánico certificado, 83 puntos', en: 'Junín certified organic, 83 points' }
+    description_md:
+      es: 'Cooperativa de Chanchamayo (ficticia). Certificado orgánico. Chocolate con leche y nuez.'
+      en: 'Chanchamayo cooperative (fictitious). Certified organic. Milk chocolate and walnut.'
+    price_minor: 30500
+    currency: USD
+    variants:
+      - { sku: LOTE-JUN-ORG-FOB, attrs: { incoterm: 'FOB Callao' } }
+      - { sku: LOTE-JUN-ORG-CIF-YOK, attrs: { incoterm: 'CIF Yokohama' }, price_minor: 33900 }
+    images: [sumaq/lot-junin.png]
+    image_alt:
+      {
+        es: 'Contenedor con sacos de café orgánico',
+        en: 'Container loaded with organic coffee bags',
+      }
+    stock_hint: in
+    tags: [organico, lavado]
+  - sku: MUESTRAS-6
+    category: muestras
+    name: { es: 'Caja de 6 muestras de 300 g', en: 'Box of 6 samples of 300 g' }
+    description_md:
+      es: 'Una muestra de cada lote disponible, con ficha de catación. Envío por courier.'
+      en: 'One sample of each available lot, with a cupping sheet. Sent by courier.'
+    price_minor: 9000
+    currency: USD
+    images: [sumaq/samples.png]
+    image_alt:
+      {
+        es: 'Seis bolsas pequeñas de café verde etiquetadas',
+        en: 'Six small labelled bags of green coffee',
+      }
+    stock_hint: in
+    tags: [muestras]
+
+coupons: []
