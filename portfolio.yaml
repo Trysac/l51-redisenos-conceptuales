@@ -27,6 +27,14 @@ evidence:
   - { kind: eval, source: evidence/metrics.json, date: '2026-11-21' }
   - { kind: lighthouse, source: audits/trekking/after/mobile.json, date: '2026-11-21' }
 highlights: [before-after, accessibility, core-web-vitals, reproducible-audit]
+# Hub preview (UX audit 2026-11-21): cover 1440 × 900 and gallery, from scripts/screenshots.ts.
+media:
+  cover: docs/img/preview.png
+  gallery:
+    - docs/img/screenshots/case-trekking-desktop-dark.png
+    - docs/img/screenshots/showcase-mobile-light.png
+    - docs/img/screenshots/case-contable-mobile-dark.png
+    - docs/img/screenshots/trekking-after-desktop.png
 visibility: public
 draft: false
 commercial:
@@ -55,5 +63,5 @@ mesh:
     - {
         project: l55-tienda-estatica-latam,
         type: extends,
-        note: Case 3 is built with the L55 template v1.0.0,
+        note: Case 3 is built with the L55 template v1.0.2,
       }
