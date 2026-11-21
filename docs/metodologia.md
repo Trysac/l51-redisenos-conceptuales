@@ -13,7 +13,7 @@
    - los 12 defectos sembrados se detectan en el «antes» y no aparecen en el «después»
      (`tests/unit/defects.test.ts`);
    - cada «después» mejora al «antes» con LCP ≥ 50 %, peso ≥ 60 %, 0 violaciones axe y Lighthouse
-     rendimiento ≥ 95 (`tests/unit/improvement.test.ts`, ficha §7).
+     rendimiento ≥ 95 (`tests/unit/site.test.ts`, ficha §7; más accesibilidad 100, buenas prácticas ≥ 95, SEO 100 y LCP móvil < 2 s de la ficha común §6).
 5. **Reproducir sobre cualquier web**: `corepack pnpm audit:site https://ejemplo.com/ --device both --pdf`.
 
 Pesos del puntaje compuesto: [scoring.md](scoring.md). Las mediciones varían entre corridas (simulación de

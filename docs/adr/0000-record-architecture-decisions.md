@@ -6,7 +6,7 @@
 
 ## Context and problem statement
 
-Decisions about Tienda estática LatAm must stay traceable for reviewers, future maintainers and
+Decisions about Antes y después (L51) must stay traceable for reviewers, future maintainers and
 coding agents, and the portfolio hub links them from the case study.
 
 ## Considered options

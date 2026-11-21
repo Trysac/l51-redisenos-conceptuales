@@ -5,7 +5,10 @@ Phase: F3 — Showcase done; release next
 
 ## Waiting on Miguel
 
-none
+- Cloudflare token + account ID and the portfolio domain, then make deploy (since 2026-11-21; ref odd/tasks/b6-release.md T5)
+- Screen-reader pass per case (since 2026-11-21; ref odd/tasks/b6-release.md T6)
+- Review texts, ADRs 0003-0006 and the business names (since 2026-11-21; ref odd/tasks/b6-release.md T7)
+- Confirm and switch the repository to public, after L55 (since 2026-11-21; ref odd/tasks/b6-release.md T8)
 
 ## Blocked
 

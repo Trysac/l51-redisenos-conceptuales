@@ -2,30 +2,31 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/contable/antes/",
   "device": "desktop",
-  "measured_at": "2026-11-21T06:34:08.927Z",
+  "measured_at": "2026-11-21T07:13:44.949Z",
   "tool": {
     "lighthouse": "13.6.0",
+    "lighthouse_runs": 3,
     "playwright": "1.65.1",
     "axe": "4.14.1"
   },
   "lighthouse": {
     "performance": 95,
     "accessibility": 72,
-    "best_practices": 96,
-    "seo": 66
+    "best_practices": 77,
+    "seo": 100
   },
   "vitals": {
-    "lcp_ms": 1571,
+    "lcp_ms": 1573,
     "cls": 0,
     "tbt_ms": 0,
-    "fcp_ms": 324
+    "fcp_ms": 321
   },
   "weight": {
-    "total_kb": 1604.1,
+    "total_kb": 1604.3,
     "requests": 5,
     "by_type": {
       "document": {
-        "kb": 1.5,
+        "kb": 1.6,
         "requests": 1
       },
       "script": {
@@ -49,7 +50,7 @@
         "requests": 0
       },
       "other": {
-        "kb": 3.7,
+        "kb": 3.9,
         "requests": 1
       }
     }
@@ -57,7 +58,7 @@
   "images": {
     "count": 2,
     "without_dimensions": 0,
-    "legacy_format": 0,
+    "legacy_format": 1,
     "largest_kb": 1513
   },
   "a11y": {
@@ -115,7 +116,7 @@
     "csp": false,
     "insecure_references": 1,
     "external_hosts": [
-      "http://127.0.0.1:9"
+      "http://sello-calidad.invalid"
     ]
   },
   "composite": {
@@ -123,10 +124,10 @@
     "parts": {
       "performance": 95,
       "accessibility": 45,
-      "weight": 85,
-      "seo": 49,
+      "weight": 80,
+      "seo": 63,
       "privacy": 75,
-      "best_practices": 96
+      "best_practices": 77
     }
   }
 }

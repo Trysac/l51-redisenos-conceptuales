@@ -2,9 +2,10 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/contable/despues/es/",
   "device": "mobile",
-  "measured_at": "2026-11-21T06:34:19.415Z",
+  "measured_at": "2026-11-21T07:14:12.064Z",
   "tool": {
     "lighthouse": "13.6.0",
+    "lighthouse_runs": 3,
     "playwright": "1.65.1",
     "axe": "4.14.1"
   },
@@ -15,10 +16,10 @@
     "seo": 100
   },
   "vitals": {
-    "lcp_ms": 750,
-    "cls": 0.02,
+    "lcp_ms": 753,
+    "cls": 0,
     "tbt_ms": 0,
-    "fcp_ms": 750
+    "fcp_ms": 753
   },
   "weight": {
     "total_kb": 58.8,

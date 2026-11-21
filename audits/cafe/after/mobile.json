@@ -2,9 +2,10 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/cafe/despues/es/",
   "device": "mobile",
-  "measured_at": "2026-11-21T06:35:45.761Z",
+  "measured_at": "2026-11-21T07:17:45.106Z",
   "tool": {
     "lighthouse": "13.6.0",
+    "lighthouse_runs": 3,
     "playwright": "1.65.1",
     "axe": "4.14.1"
   },
@@ -15,10 +16,10 @@
     "seo": 100
   },
   "vitals": {
-    "lcp_ms": 753,
+    "lcp_ms": 754,
     "cls": 0,
-    "tbt_ms": 40,
-    "fcp_ms": 753
+    "tbt_ms": 0,
+    "fcp_ms": 754
   },
   "weight": {
     "total_kb": 93.4,

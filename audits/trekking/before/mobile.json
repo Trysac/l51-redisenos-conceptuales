@@ -2,26 +2,27 @@
   "schema": "audit.v1",
   "url": "http://127.0.0.1:25102/demos/trekking/antes/",
   "device": "mobile",
-  "measured_at": "2026-11-21T06:34:40.624Z",
+  "measured_at": "2026-11-21T07:15:07.081Z",
   "tool": {
     "lighthouse": "13.6.0",
+    "lighthouse_runs": 3,
     "playwright": "1.65.1",
     "axe": "4.14.1"
   },
   "lighthouse": {
-    "performance": 64,
+    "performance": 75,
     "accessibility": 71,
     "best_practices": 96,
-    "seo": 58
+    "seo": 92
   },
   "vitals": {
-    "lcp_ms": 78307,
+    "lcp_ms": 78319,
     "cls": 0.005,
-    "tbt_ms": 67,
-    "fcp_ms": 1367
+    "tbt_ms": 20,
+    "fcp_ms": 1283
   },
   "weight": {
-    "total_kb": 13582.6,
+    "total_kb": 13582.7,
     "requests": 11,
     "by_type": {
       "document": {
@@ -37,7 +38,7 @@
         "requests": 0
       },
       "image": {
-        "kb": 13491.8,
+        "kb": 13491.7,
         "requests": 8
       },
       "font": {
@@ -49,7 +50,7 @@
         "requests": 0
       },
       "other": {
-        "kb": 3.7,
+        "kb": 3.9,
         "requests": 1
       }
     }
@@ -57,7 +58,7 @@
   "images": {
     "count": 9,
     "without_dimensions": 9,
-    "legacy_format": 0,
+    "legacy_format": 8,
     "largest_kb": 1687.6
   },
   "a11y": {
@@ -107,12 +108,12 @@
     "external_hosts": []
   },
   "composite": {
-    "score": 51,
+    "score": 54,
     "parts": {
-      "performance": 64,
+      "performance": 75,
       "accessibility": 20,
-      "weight": 30,
-      "seo": 46,
+      "weight": 21,
+      "seo": 59,
       "privacy": 90,
       "best_practices": 96
     }
