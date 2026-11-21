@@ -113,13 +113,19 @@ const ld = [
       <div class="container cols">
         <p class="muted">{t(locale, 'site.tagline')}</p>
         <p class="muted">{t(locale, 'footer.made')}</p>
-        <p>
-          <a href={REPO_URL} rel="noopener noreferrer">
-            {t(locale, 'footer.repo')}
-          </a>
-          ·<a href={href(locale, 'licencias/')}>{t(locale, 'footer.licenses')}</a>·
-          <a href={href(locale, 'accesibilidad/')}>{t(locale, 'footer.a11y')}</a>
-        </p>
+        <ul class="footer-links">
+          <li>
+            <a href={REPO_URL} rel="noopener noreferrer">
+              {t(locale, 'footer.repo')}
+            </a>
+          </li>
+          <li>
+            <a href={href(locale, 'licencias/')}>{t(locale, 'footer.licenses')}</a>
+          </li>
+          <li>
+            <a href={href(locale, 'accesibilidad/')}>{t(locale, 'footer.a11y')}</a>
+          </li>
+        </ul>
       </div>
     </footer>
     <script>

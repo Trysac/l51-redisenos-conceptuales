@@ -89,6 +89,9 @@ a {
   color: #000;
   padding: 0.5rem 1rem;
   z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .skip:focus {
   top: 0.5rem;
@@ -119,6 +122,9 @@ header.site .brand {
   color: var(--head-ink);
   text-decoration: none;
   margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 header.site nav ul {
   display: flex;
@@ -127,11 +133,16 @@ header.site nav ul {
   list-style: none;
   padding: 0;
 }
+/* 44 px header targets (portfolio Hub criterion). */
 header.site nav a {
   color: var(--head-ink);
   text-decoration: none;
   padding: 0.5rem 0;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
 }
 header.site nav a[aria-current='page'],
 header.site nav a:hover {
@@ -309,6 +320,21 @@ footer.site .cols {
   padding: 0;
   color: var(--muted);
   font-size: 0.95rem;
+}
+/* Tour page (UX audit): a wide, shorter photo so the itinerary and the request button are not
+   pushed below the fold, and the request action right under the key facts. */
+.tour-photo {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.tour-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 .itinerary {
   counter-reset: d;

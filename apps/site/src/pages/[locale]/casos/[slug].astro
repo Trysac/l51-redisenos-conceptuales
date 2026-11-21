@@ -57,15 +57,17 @@ const ld = {
 
     <section class="stack" aria-labelledby="compare">
       <h2 id="compare">{t(locale, 'case.compare')}</h2>
-      {c.screenshots.map((s) => (
-        <BeforeAfter
-          before={s.before}
-          after={s.after}
-          alt={s.alt[locale]}
-          device={s.device}
-          locale={locale}
-        />
-      ))}
+      <div class="compare-grid">
+        {c.screenshots.map((s) => (
+          <BeforeAfter
+            before={s.before}
+            after={s.after}
+            alt={s.alt[locale]}
+            device={s.device}
+            locale={locale}
+          />
+        ))}
+      </div>
     </section>
 
     <section class="stack" aria-labelledby="problem">
