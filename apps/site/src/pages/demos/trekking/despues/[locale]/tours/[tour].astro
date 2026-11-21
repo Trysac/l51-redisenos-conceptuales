@@ -1,0 +1,111 @@
+---
+import AfterLayout from '../../../../../../components/AfterLayout.astro';
+import '../../../../../../styles/trekking.css';
+import { trekking as s, tours } from '../../../../../../sites/trekking.ts';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/generated/trekking/*.png', {
+  eager: true,
+});
+const img = (k: string): ImageMetadata => {
+  const hit = imgs[`/src/assets/generated/trekking/${k}.png`];
+  if (!hit) throw new Error(`missing ${k}`);
+  return hit.default;
+};
+
+export function getStaticPaths() {
+  return (['es', 'en'] as const).flatMap((locale) =>
+    tours.map((t) => ({ params: { locale, tour: t.slug } })),
+  );
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const t = tours.find((x) => x.slug === Astro.params.tour);
+if (!t) throw new Error('unknown tour');
+const trip = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: t[locale].name,
+  description: t[locale].summary,
+  touristType: 'Trekking',
+  provider: { '@type': 'TravelAgency', name: s.name },
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: t[locale].itinerary.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: d,
+    })),
+  },
+  offers: { '@type': 'Offer', price: String(t.priceUsd), priceCurrency: 'USD' },
+};
+const band = 'Rediseño ficticio para un caso de estudio · Fictitious redesign for a case study';
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cusco', addressCountry: 'PE' },
+  email: s.email,
+  knowsLanguage: ['en', 'es'],
+};
+void tours;
+void img;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={t[locale].name}
+  description={t[locale].summary}
+  path={`tours/${t.slug}/`}
+  jsonLd={[agency, trip]}
+  band={band}
+  footer={
+    es
+      ? 'Incluye guía, cocinero, carpas y comidas. No incluye vuelos.'
+      : 'Includes guide, cook, tents and meals. Flights not included.'
+  }
+>
+  <section>
+    <div class="wrap stack">
+      <p>
+        <a href={`${s.base}/${locale}/tours/`}>← {es ? 'Todos los tours' : 'All treks'}</a>
+      </p>
+      <h1>{t[locale].name}</h1>
+      <p class="lead">{t[locale].summary}</p>
+      <ul class="facts">
+        <li>
+          {t.days} {es ? 'días' : 'days'}
+        </li>
+        <li>
+          {es ? 'Altura máx.' : 'Max altitude'}{' '}
+          {t.maxAltitude.toLocaleString(es ? 'es-PE' : 'en-US')} m
+        </li>
+        <li>
+          US$ {t.priceUsd} {es ? 'por persona' : 'per person'}
+        </li>
+      </ul>
+      <Picture
+        src={img(t.image)}
+        alt={t[locale].alt}
+        formats={['avif', 'webp']}
+        widths={[640, 1280]}
+        sizes="(min-width: 70rem) 1100px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <h2>{es ? 'Itinerario día por día' : 'Day-by-day itinerary'}</h2>
+      <ol class="itinerary">
+        {t[locale].itinerary.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ol>
+      <p>
+        <a class="btn" href={`${s.base}/${locale}/reservas/?tour=${t.slug}`}>
+          {es ? 'Solicitar este tour' : 'Request this trek'}
+        </a>
+      </p>
+    </div>
+  </section>
+</AfterLayout>

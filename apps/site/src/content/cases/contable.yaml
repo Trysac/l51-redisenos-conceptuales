@@ -1,0 +1,95 @@
+# case-study.v1 — words and references only; numbers come from the audits (ADR 0002).
+schema: case-study.v1
+slug: contable
+order: 1
+business:
+  name: Contadores Valdivia & Asociados
+  sector:
+    es: Estudio contable
+    en: Accounting firm
+  city: Lima
+  fictional: true
+summary:
+  es: 'Un estudio contable con 20 años de clientes fieles y una web que no inspiraba confianza: ilegible en el celular, con un formulario que no llegaba a nadie.'
+  en: 'An accounting firm with 20 years of loyal clients and a website that did not inspire trust: unreadable on phones, with a contact form that reached nobody.'
+problem:
+  - es: 'La página no se adaptaba al celular: la mayoría de consultas de pymes llega desde el teléfono (supuesto del caso).'
+    en: The page did not adapt to phones, where most small-business enquiries start (case assumption).
+  - es: El formulario enviaba a un script inexistente y sus campos no tenían etiquetas.
+    en: The form posted to a missing script and its fields had no labels.
+  - es: El texto gris claro era difícil de leer y había recursos inseguros (http://).
+    en: Light grey text was hard to read and some resources were loaded over plain http://.
+decisions:
+  - title:
+      es: Servicios en tarjetas con precio de referencia
+      en: Services as cards with a reference price
+    why:
+      es: Un dueño de pyme decide en segundos si el estudio atiende su caso.
+      en: A small-business owner decides in seconds whether the firm covers their case.
+    evidence:
+      es: La versión anterior listaba servicios sin contexto ni siguiente paso.
+      en: The old version listed services with no context or next step.
+  - title:
+      es: Contacto por WhatsApp con mensaje preparado
+      en: WhatsApp contact with a prepared message
+    why:
+      es: Es el canal que el cliente ya usa; no hay servidor que mantener.
+      en: It is the channel clients already use; there is no server to maintain.
+    evidence:
+      es: El formulario anterior fallaba sin avisar; la auditoría marcó sus campos sin etiqueta.
+      en: The old form failed silently; the audit flagged its unlabelled fields.
+  - title:
+      es: Datos estructurados AccountingService y página en inglés
+      en: AccountingService structured data and an English page
+    why:
+      es: Mejora cómo aparece en buscadores y atiende a clientes extranjeros con empresa en Perú.
+      en: Improves how it shows in search and serves foreign owners with a company in Peru.
+    evidence:
+      es: Sin descripción ni JSON-LD, los buscadores no sabían qué hacía el estudio.
+      en: With no description or JSON-LD, search engines could not tell what the firm does.
+  - title:
+      es: Contraste AA y tipografía legible
+      en: AA contrast and readable type
+    why:
+      es: Muchos clientes son mayores de 50 años.
+      en: Many clients are over 50.
+    evidence:
+      es: axe encontró texto con contraste insuficiente.
+      en: axe found text with insufficient contrast.
+not_done:
+  - es: 'No se añadió un portal de clientes ni carga de documentos: requiere servidor y otra conversación con el estudio.'
+    en: 'No client portal or document upload: it needs a server and a separate conversation with the firm.'
+  - es: 'No se reescribió el contenido legal y tributario: lo valida el estudio.'
+    en: 'Legal and tax wording was not rewritten: the firm validates it.'
+before:
+  path: /demos/contable/antes/
+  audits:
+    mobile: audits/contable/before/mobile.json
+    desktop: audits/contable/before/desktop.json
+after:
+  path: /demos/contable/despues/es/
+  audits:
+    mobile: audits/contable/after/mobile.json
+    desktop: audits/contable/after/desktop.json
+metrics:
+  - composite
+  - lcp
+  - cls
+  - weight_kb
+  - requests
+  - a11y_violations
+  - lighthouse_perf
+  - lighthouse_seo
+screenshots:
+  - before: contable-before-mobile.jpg
+    after: contable-after-mobile.jpg
+    device: mobile
+    alt:
+      es: Inicio del estudio contable en un celular, antes y después
+      en: The accounting firm home page on a phone, before and after
+  - before: contable-before-desktop.jpg
+    after: contable-after-desktop.jpg
+    device: desktop
+    alt:
+      es: Inicio del estudio contable en escritorio, antes y después
+      en: The accounting firm home page on desktop, before and after

@@ -1,0 +1,76 @@
+---
+import Showcase from '../../layouts/Showcase.astro';
+import { asLocale, t } from '../../i18n/index.ts';
+import { caseAudits, cases } from '../../server/cases.ts';
+import { improvement } from '../../lib/metrics.ts';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = asLocale(Astro.params.locale);
+const rows = cases().map((c) => {
+  const a = caseAudits(c);
+  const b = a.before.mobile?.composite.score ?? null;
+  const af = a.after.mobile?.composite.score ?? null;
+  const w =
+    a.before.mobile && a.after.mobile
+      ? improvement('weight_kb', a.before.mobile.weight.total_kb, a.after.mobile.weight.total_kb)
+      : null;
+  return { c, b, af, w };
+});
+const jump = rows
+  .filter((r) => r.b !== null && r.af !== null)
+  .sort((x, y) => (y.af ?? 0) - (y.b ?? 0) - ((x.af ?? 0) - (x.b ?? 0)))[0];
+---
+
+<Showcase
+  locale={locale}
+  title={t(locale, 'site.name')}
+  description={t(locale, 'site.tagline')}
+  path=""
+  current="home"
+>
+  <section class="hero">
+    <h1>{t(locale, 'site.name')}</h1>
+    <p>{t(locale, 'site.tagline')}</p>
+    <p class="muted">{t(locale, 'home.lead')}</p>
+    {jump && (
+      <p class="badge" data-testid="largest-jump">
+        {t(locale, 'home.jump')}: {jump.c.business.name} · {jump.b} → {jump.af}
+      </p>
+    )}
+  </section>
+  <section class="stack" aria-labelledby="cases-title">
+    <h2 id="cases-title">{t(locale, 'home.cases')}</h2>
+    <ul class="case-grid">
+      {rows.map(({ c, b, af }) => (
+        <li class="card">
+          <div class="card-body">
+            <h3 class="card-title">
+              <a href={`/${locale}/casos/${c.slug}/`}>{c.business.name}</a>
+            </h3>
+            <p class="muted small">
+              {c.business.sector[locale]} · {c.business.city}
+            </p>
+            <p>{c.summary[locale]}</p>
+            <p class="small muted">{t(locale, 'home.score')}</p>
+            {b !== null && af !== null ? (
+              <p
+                class="score-pair"
+                data-testid={`score-${c.slug}`}
+                data-before={String(b)}
+                data-after={String(af)}
+              >
+                <span class="before">{b}</span>
+                <span aria-hidden="true">→</span>
+                <span class="after">{af}</span>
+              </p>
+            ) : (
+              <p class="muted">{t(locale, 'case.pending')}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Showcase>

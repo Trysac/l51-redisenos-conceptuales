@@ -1,0 +1,94 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/trekking.css';
+import { trekking as s, tours } from '../../../../../sites/trekking.ts';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/generated/trekking/*.png', {
+  eager: true,
+});
+const img = (k: string): ImageMetadata => {
+  const hit = imgs[`/src/assets/generated/trekking/${k}.png`];
+  if (!hit) throw new Error(`missing ${k}`);
+  return hit.default;
+};
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const band = 'Rediseño ficticio para un caso de estudio · Fictitious redesign for a case study';
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cusco', addressCountry: 'PE' },
+  email: s.email,
+  knowsLanguage: ['en', 'es'],
+};
+void tours;
+void img;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={s.name}
+  description={s.hero[locale].lead}
+  path=""
+  jsonLd={[agency]}
+  band={band}
+  footer={es ? 'Cusco, Perú · Agencia ficticia' : 'Cusco, Peru · Fictitious agency'}
+>
+  <section class="hero">
+    <Picture
+      src={img('salkantay')}
+      alt={tours[0]?.[locale].alt ?? ''}
+      formats={['avif', 'webp']}
+      widths={[640, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="over">
+      <div class="wrap stack">
+        <h1>{s.hero[locale].title}</h1>
+        <p class="lead">{s.hero[locale].lead}</p>
+        <p>
+          <a class="btn" href={`${s.base}/${locale}/tours/`}>
+            {s.hero[locale].cta}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack">
+      <h2>{es ? 'Tours destacados' : 'Featured treks'}</h2>
+      <ul class="grid">
+        {tours.map((t) => (
+          <li class="card">
+            <Picture
+              src={img(t.image)}
+              alt={t[locale].alt}
+              formats={['avif', 'webp']}
+              widths={[400, 800]}
+              sizes="(min-width: 70rem) 260px, 50vw"
+            />
+            <h3>
+              <a href={`${s.base}/${locale}/tours/${t.slug}/`}>{t[locale].name}</a>
+            </h3>
+            <ul class="facts">
+              <li>
+                {t.days} {es ? (t.days === 1 ? 'día' : 'días') : t.days === 1 ? 'day' : 'days'}
+              </li>
+              <li>{t.maxAltitude.toLocaleString(es ? 'es-PE' : 'en-US')} m</li>
+              <li>US$ {t.priceUsd}</li>
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</AfterLayout>

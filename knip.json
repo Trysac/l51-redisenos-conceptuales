@@ -1,13 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "scripts/*.ts",
-    "packages/audit/cli.ts",
-    "apps/site/src/pages/**/*.{astro,ts}",
-    "tests/**/*.ts"
-  ],
+  "entry": ["scripts/*.ts", "apps/site/src/pages/**/*.{astro,ts}", "tests/**/*.ts"],
   "project": ["apps/site/src/**/*.{ts,astro}", "scripts/**/*.ts", "packages/**/*.ts"],
   "ignore": ["packages/tokens/src/tokens.ts"],
-  "ignoreDependencies": ["@fontsource/.*", "jquery", "prettier-plugin-astro", "@astrojs/check"],
+  "ignoreDependencies": ["@fontsource/.*", "jquery", "@astrojs/check"],
   "ignoreExportsUsedInFile": true
 }

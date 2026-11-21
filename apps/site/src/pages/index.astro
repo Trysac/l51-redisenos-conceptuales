@@ -1,0 +1,48 @@
+---
+import '../styles/showcase.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antes y después · Before and after</title>
+    <meta
+      name="description"
+      content="Tres rediseños web medidos · Three measured website redesigns"
+    />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="main" class="container stack">
+      <h1>Antes y después</h1>
+      <ul class="chips">
+        <li>
+          <a href="/es/" hreflang="es" lang="es">
+            Español
+          </a>
+        </li>
+        <li>
+          <a href="/en/" hreflang="en" lang="en">
+            English
+          </a>
+        </li>
+      </ul>
+    </main>
+    <script>
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('l51-locale');
+      } catch {
+        saved = null;
+      }
+      const pref =
+        saved ??
+        (navigator.languages.find((l) => /^(es|en)/i.test(l)) ?? 'es').slice(0, 2).toLowerCase();
+      location.replace(pref === 'en' ? '/en/' : '/es/');
+    </script>
+  </body>
+</html>

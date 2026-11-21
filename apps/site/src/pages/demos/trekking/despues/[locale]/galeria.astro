@@ -1,0 +1,71 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/trekking.css';
+import { trekking as s, tours } from '../../../../../sites/trekking.ts';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/generated/trekking/*.png', {
+  eager: true,
+});
+const img = (k: string): ImageMetadata => {
+  const hit = imgs[`/src/assets/generated/trekking/${k}.png`];
+  if (!hit) throw new Error(`missing ${k}`);
+  return hit.default;
+};
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const band = 'Rediseño ficticio para un caso de estudio · Fictitious redesign for a case study';
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cusco', addressCountry: 'PE' },
+  email: s.email,
+  knowsLanguage: ['en', 'es'],
+};
+void tours;
+void img;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={es ? 'Galería' : 'Gallery'}
+  description={es ? 'Fotos de nuestras rutas en los Andes.' : 'Photos of our Andean routes.'}
+  path="galeria/"
+  jsonLd={[agency]}
+  band={band}
+  footer={es ? 'Ilustraciones del caso de estudio.' : 'Case study illustrations.'}
+>
+  <section>
+    <div class="wrap stack">
+      <h1>{es ? 'Galería' : 'Gallery'}</h1>
+      <ul class="gallery">
+        {s.gallery.map((k) => {
+          const tour = tours.find((x) => x.image === k);
+          const alt = tour
+            ? tour[locale].alt
+            : ((s.galleryAlt as Record<string, { es: string; en: string }>)[k]?.[locale] ?? '');
+          return (
+            <li>
+              <figure>
+                <Picture
+                  src={img(k)}
+                  alt={alt}
+                  formats={['avif', 'webp']}
+                  widths={[480, 960]}
+                  sizes="(min-width: 70rem) 360px, 100vw"
+                />
+                <figcaption class="small muted">{alt}</figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</AfterLayout>

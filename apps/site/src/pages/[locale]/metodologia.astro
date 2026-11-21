@@ -1,0 +1,105 @@
+---
+import Showcase from '../../layouts/Showcase.astro';
+import { REPO_URL, asLocale, t } from '../../i18n/index.ts';
+import { WEIGHTS } from '../../../../../packages/audit/score.ts';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = asLocale(Astro.params.locale);
+const es = locale === 'es';
+const labels: Record<keyof typeof WEIGHTS, [string, string]> = {
+  performance: ['Rendimiento (Lighthouse)', 'Performance (Lighthouse)'],
+  accessibility: ['Accesibilidad (Lighthouse y axe)', 'Accessibility (Lighthouse and axe)'],
+  weight: ['Peso y peticiones', 'Weight and requests'],
+  seo: ['SEO técnico', 'Technical SEO'],
+  privacy: ['Privacidad y seguridad', 'Privacy and security'],
+  best_practices: ['Buenas prácticas (Lighthouse)', 'Best practices (Lighthouse)'],
+};
+---
+
+<Showcase
+  locale={locale}
+  title={t(locale, 'method.title')}
+  description={
+    es
+      ? 'Cómo se audita cada sitio y cómo reproducirlo.'
+      : 'How each site is audited and how to reproduce it.'
+  }
+  path="metodologia/"
+  current="method"
+>
+  <article class="prose stack">
+    <h1>{t(locale, 'method.title')}</h1>
+    <p class="lead">
+      {es
+        ? 'Cada sitio «antes» y «después» pasa por la misma auditoría automática, en móvil y en escritorio. Los números de las páginas se leen de los archivos JSON que produce; nadie los escribe a mano.'
+        : 'Every "before" and "after" site goes through the same automated audit, on mobile and desktop. The numbers on these pages are read from the JSON files it produces; nobody types them.'}
+    </p>
+    <h2>{es ? 'Qué se mide' : 'What is measured'}</h2>
+    <ul>
+      <li>
+        {es
+          ? 'Lighthouse: rendimiento, accesibilidad, buenas prácticas y SEO; Core Web Vitals de laboratorio (LCP, CLS, TBT).'
+          : 'Lighthouse: performance, accessibility, best practices and SEO; lab Core Web Vitals (LCP, CLS, TBT).'}
+      </li>
+      <li>
+        {es
+          ? 'axe-core: reglas WCAG 2.2 A y AA incumplidas, por impacto.'
+          : 'axe-core: WCAG 2.2 A and AA rules failed, by impact.'}
+      </li>
+      <li>
+        {es
+          ? 'Peso y número de peticiones por tipo; imágenes sin dimensiones o en formatos antiguos.'
+          : 'Weight and request count by type; images without dimensions or in legacy formats.'}
+      </li>
+      <li>
+        {es
+          ? 'Rastreadores y atributos de cookies; recursos http:// inseguros; presencia de CSP.'
+          : 'Trackers and cookie attributes; insecure http:// resources; presence of a CSP.'}
+      </li>
+      <li>
+        {es
+          ? 'SEO técnico: título, descripción, viewport, idioma, hreflang, JSON-LD válido, sitemap y llms.txt.'
+          : 'Technical SEO: title, description, viewport, language, hreflang, valid JSON-LD, sitemap and llms.txt.'}
+      </li>
+    </ul>
+    <h2>{es ? 'Puntaje compuesto' : 'Composite score'}</h2>
+    <table class="lines">
+      <thead>
+        <tr>
+          <th scope="col">{es ? 'Componente' : 'Part'}</th>
+          <th scope="col" class="num">
+            {es ? 'Peso' : 'Weight'}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => (
+          <tr>
+            <th scope="row">{labels[k][es ? 0 : 1]}</th>
+            <td class="num">{Math.round(WEIGHTS[k] * 100)} %</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted">
+      {es
+        ? 'Fórmulas completas en docs/scoring.md del repositorio.'
+        : 'Full formulas in docs/scoring.md in the repository.'}
+    </p>
+    <h2>{es ? 'Los sitios «antes»' : 'The "before" sites'}</h2>
+    <p>
+      {es
+        ? 'Son reconstrucciones ficticias al estilo de 2015 con 12 defectos sembrados a propósito (sin red ni rastreadores reales). Una prueba automática verifica que la auditoría detecta los 12 y que ninguno sigue en los sitios «después».'
+        : 'They are fictitious 2015-style reconstructions with 12 deliberately seeded defects (no network, no real trackers). An automated test checks that the audit detects all 12 and that none remains in the "after" sites.'}
+    </p>
+    <h2>{es ? 'Reproducirlo' : 'Reproduce it'}</h2>
+    <pre class="message">corepack pnpm install{'\n'}corepack pnpm audit:site https://example.com/ --device both --pdf</pre>
+    <p>
+      <a href={REPO_URL} rel="noopener noreferrer">
+        {t(locale, 'footer.repo')}
+      </a>
+    </p>
+  </article>
+</Showcase>

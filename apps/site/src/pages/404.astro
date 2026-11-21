@@ -1,0 +1,23 @@
+---
+import Showcase from '../layouts/Showcase.astro';
+import { t } from '../i18n/index.ts';
+---
+
+<Showcase
+  locale="es"
+  title={t('es', 'notfound.title')}
+  description={t('es', 'notfound.title')}
+  path=""
+>
+  <div class="stack">
+    <h1>{t('es', 'notfound.title')}</h1>
+    <p>
+      <a class="btn" href="/es/">
+        {t('es', 'notfound.back')}
+      </a>
+    </p>
+    <p lang="en">
+      <a href="/en/">{t('en', 'notfound.back')}</a>
+    </p>
+  </div>
+</Showcase>

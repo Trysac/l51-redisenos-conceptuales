@@ -1,0 +1,70 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/contable.css';
+import { contable as s } from '../../../../../sites/contable.ts';
+import { Image } from 'astro:assets';
+import office from '../../../../../assets/generated/contable/office.png';
+import team1 from '../../../../../assets/generated/contable/team-1.png';
+import team2 from '../../../../../assets/generated/contable/team-2.png';
+import team3 from '../../../../../assets/generated/contable/team-3.png';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+  areaServed: 'PE',
+  priceRange: 'S/ 120 - S/ 900',
+  knowsLanguage: ['es', 'en'],
+  email: s.email,
+};
+const band = es
+  ? 'Rediseño ficticio para un caso de estudio · no es un negocio real'
+  : 'Fictitious redesign for a case study · not a real business';
+const footer = `${s.address} · ${s.hours[locale]}`;
+const team = [team1, team2, team3];
+void team;
+void office;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={es ? 'Nosotros' : 'About us'}
+  description={
+    es ? 'Un equipo de contadores colegiados en Lima.' : 'A team of certified accountants in Lima.'
+  }
+  path="nosotros/"
+  jsonLd={[org]}
+  band={band}
+  footer={footer}
+>
+  <section>
+    <div class="wrap stack">
+      <h1>
+        {es
+          ? 'Un equipo que conoce a sus clientes por su nombre'
+          : 'A team that knows its clients by name'}
+      </h1>
+      <p class="lead">
+        {es
+          ? 'Fundado en 2005 (personajes ficticios). Atendemos pymes de comercio, servicios y construcción.'
+          : 'Founded in 2005 (fictitious people). We serve small trade, services and construction companies.'}
+      </p>
+      <ul class="grid team">
+        {s.team.map((m, i) => (
+          <li class="card">
+            <Image src={team[i] ?? team1} alt="" width={120} height={120} />
+            <h2>{m[locale][0]}</h2>
+            <p class="muted">{m[locale][1]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</AfterLayout>

@@ -1,0 +1,90 @@
+---
+/** Shared shell of the case 1 and 2 "after" sites; each passes its own stylesheet, palette and JSON-LD. */
+import { THEME_INIT } from '../scripts/theme-init.ts';
+import { safeJsonLd } from '../lib/jsonld.ts';
+
+interface Props {
+  site: {
+    name: string;
+    base: string;
+    nav: Record<'es' | 'en', readonly (readonly [string, string])[]>;
+  };
+  locale: 'es' | 'en';
+  title: string;
+  description: string;
+  path: string;
+  jsonLd: Record<string, unknown>[];
+  band: string;
+  footer: string;
+}
+const { site, locale, title, description, path, jsonLd, band, footer } = Astro.props;
+const other = locale === 'es' ? 'en' : 'es';
+const href = (l: string, p = '') => `${site.base}/${l}/${p}`;
+const abs = (p: string) => new URL(p, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === site.name ? title : `${title} | ${site.name}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(href(locale, path))} />
+    <link rel="alternate" hreflang={locale} href={abs(href(locale, path))} />
+    <link rel="alternate" hreflang={other} href={abs(href(other, path))} />
+    <link rel="alternate" hreflang="x-default" href={abs(href('es', path))} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={safeJsonLd(jsonLd)} />
+    <script is:inline set:html={THEME_INIT} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+    <p class="band">{band}</p>
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href={href(locale)}>
+          {site.name}
+        </a>
+        <nav aria-label={locale === 'es' ? 'Principal' : 'Main'}>
+          <ul>
+            {site.nav[locale].map(([p, label]) => (
+              <li>
+                <a href={href(locale, p)} aria-current={p === path ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="lang" href={href(other, path)} hreflang={other} lang={other}>
+          {other === 'en' ? 'English' : 'Español'}
+        </a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap cols">
+        <p>
+          <strong>{site.name}</strong>
+        </p>
+        <p>{footer}</p>
+        <p>
+          <a href={`/${locale}/`}>
+            {locale === 'es' ? '← Volver a los casos de estudio' : '← Back to the case studies'}
+          </a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/contact-form.ts';
+    </script>
+  </body>
+</html>

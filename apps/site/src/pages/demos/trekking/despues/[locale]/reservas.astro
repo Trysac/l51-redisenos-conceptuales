@@ -1,0 +1,95 @@
+---
+import AfterLayout from '../../../../../components/AfterLayout.astro';
+import '../../../../../styles/trekking.css';
+import { trekking as s, tours } from '../../../../../sites/trekking.ts';
+import type { ImageMetadata } from 'astro';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/generated/trekking/*.png', {
+  eager: true,
+});
+const img = (k: string): ImageMetadata => {
+  const hit = imgs[`/src/assets/generated/trekking/${k}.png`];
+  if (!hit) throw new Error(`missing ${k}`);
+  return hit.default;
+};
+export function getStaticPaths() {
+  return [{ params: { locale: 'es' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale === 'en' ? 'en' : 'es';
+const es = locale === 'es';
+const band = 'Rediseño ficticio para un caso de estudio · Fictitious redesign for a case study';
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: s.name,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cusco', addressCountry: 'PE' },
+  email: s.email,
+  knowsLanguage: ['en', 'es'],
+};
+void tours;
+void img;
+---
+
+<AfterLayout
+  site={s}
+  locale={locale}
+  title={es ? 'Solicitar reserva' : 'Request a booking'}
+  description={
+    es
+      ? 'Solicita fecha y tour; confirmamos cupos en 24 horas.'
+      : 'Request a date and trek; we confirm availability within 24 hours.'
+  }
+  path="reservas/"
+  jsonLd={[agency]}
+  band={band}
+  footer={es ? 'No pedimos pasaporte en esta etapa.' : 'We do not ask for passports at this stage.'}
+>
+  <section>
+    <div class="wrap stack">
+      <h1>{es ? 'Solicitar reserva' : 'Request a booking'}</h1>
+      <p class="lead">
+        {es
+          ? 'Te confirmamos cupos en 24 horas. Los datos de pasaporte los pedimos después, por un canal seguro.'
+          : 'We confirm availability within 24 hours. Passport details are requested later, through a secure channel.'}
+      </p>
+      <form
+        class="contact"
+        data-channel="mailto"
+        data-email={s.email}
+        data-subject={es ? 'Solicitud de reserva' : 'Booking request'}
+        data-intro={es ? 'Hola, quisiera reservar:' : 'Hello, I would like to book:'}
+      >
+        <div class="field">
+          <label for="r-name">{es ? 'Nombre' : 'Name'}</label>
+          <input id="r-name" type="text" name="name" autocomplete="name" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="r-tour">Tour</label>
+          <select id="r-tour" name="tour">
+            {tours.map((t) => (
+              <option value={t.slug}>{t[locale].name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-date">{es ? 'Fecha de inicio' : 'Start date'}</label>
+          <input id="r-date" name="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="r-people">{es ? 'Personas' : 'People'}</label>
+          <input id="r-people" name="people" type="number" min="1" max="8" value="2" required />
+        </div>
+        <div class="field">
+          <label for="r-msg">{es ? 'Comentarios (opcional)' : 'Comments (optional)'}</label>
+          <textarea id="r-msg" name="message" maxlength="400"></textarea>
+        </div>
+        <p>
+          <button class="btn" type="submit">
+            {es ? 'Preparar correo de solicitud' : 'Prepare request email'}
+          </button>
+        </p>
+        <pre class="visually-hidden" data-preview aria-live="polite"></pre>
+      </form>
+    </div>
+  </section>
+</AfterLayout>

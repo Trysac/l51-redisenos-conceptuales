@@ -11,6 +11,8 @@ export default tseslint.config(
       'dist/**',
       'dist-*/**',
       '.astro/**',
+      '**/.astro/**',
+      'apps/before/**',
       'coverage/**',
       'node_modules/**',
       'public/**',
