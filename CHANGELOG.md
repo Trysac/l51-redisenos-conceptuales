@@ -1,8 +1,18 @@
 # Changelog
 
+## [1.0.3] — 2026-11-22
+
+### Changed
+
+- Case pages: the closing sales call to action ("¿Quiere ver su web así antes de pagar?" /
+  "Want to see your website like this before paying?") is replaced by a neutral close,
+  "Método y cifras" / "Method and figures", linking to the methodology page. The unused
+  `MC001_URL` constant is removed.
+
 ## [1.0.2] — 2026-11-22
 
 ### Added
+
 - The showcase is live on Cloudflare Pages: https://redisenos-conceptuales.josemiguelgomez.dev (built with `SITE_URL` set to that origin; `check:dist` ok).
 - `portfolio.yaml` `links.demo` points to it.
 

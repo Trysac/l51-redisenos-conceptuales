@@ -2,7 +2,7 @@
 import Showcase from '../../../layouts/Showcase.astro';
 import BeforeAfter from '../../../components/BeforeAfter.astro';
 import MetricsTable from '../../../components/MetricsTable.astro';
-import { MC001_URL, asLocale, t } from '../../../i18n/index.ts';
+import { asLocale, t } from '../../../i18n/index.ts';
 import { caseAudits, cases, hasReport } from '../../../server/cases.ts';
 import type { CaseStudy } from '../../../lib/case-study.ts';
 
@@ -139,10 +139,10 @@ const ld = {
     </section>
 
     <aside class="panel stack">
-      <h2>{t(locale, 'case.cta')}</h2>
+      <h2>{t(locale, 'case.method')}</h2>
       <p>
-        <a class="btn" href={MC001_URL} rel="noopener noreferrer">
-          {t(locale, 'case.ctaLink')}
+        <a class="btn" href={`/${locale}/metodologia/`}>
+          {t(locale, 'case.methodLink')}
         </a>
       </p>
     </aside>
