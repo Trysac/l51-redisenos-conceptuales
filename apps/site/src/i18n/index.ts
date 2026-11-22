@@ -45,8 +45,8 @@ const es = {
   'case.visitAfter': 'Visitar el sitio «después»',
   'case.report': 'Informe de auditoría (PDF, 2 páginas)',
   'case.fictional': 'Negocio ficticio en {city}.',
-  'case.method': 'Método y cifras',
-  'case.methodLink': 'Ver la metodología',
+  'case.cta': '¿Quiere ver su web así antes de pagar?',
+  'case.ctaLink': 'Pida una demo previa a precio fijo',
   'method.title': 'Metodología',
   'notfound.title': 'Página no encontrada',
   'notfound.back': 'Volver al inicio',
@@ -101,8 +101,8 @@ const en: Record<Key, string> = {
   'case.visitAfter': 'Visit the "after" site',
   'case.report': 'Audit report (PDF, 2 pages)',
   'case.fictional': 'Fictitious business in {city}.',
-  'case.method': 'Method and figures',
-  'case.methodLink': 'See the methodology',
+  'case.cta': 'Want to see your website like this before paying?',
+  'case.ctaLink': 'Ask for a fixed-price preview',
   'method.title': 'Methodology',
   'notfound.title': 'Page not found',
   'notfound.back': 'Back to home',
@@ -125,3 +125,5 @@ export function asLocale(v: string | undefined): Locale {
 }
 
 export const REPO_URL = 'https://github.com/Trysac/l51-redisenos-conceptuales';
+/** mC001 landing (sheet §12); set when the service page is published. */
+export const MC001_URL = `${REPO_URL}#want-this-for-your-website`;

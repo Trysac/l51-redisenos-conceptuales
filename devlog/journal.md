@@ -33,3 +33,4 @@
 
 - v1.0.2: showcase (`SITE_URL=https://redisenos-conceptuales.josemiguelgomez.dev pnpm build`, check:dist ok, 84 pages) deployed to Cloudflare Pages at https://redisenos-conceptuales.josemiguelgomez.dev; checked HTTP 200 on the domain, the home page and the case 3 after site render, no console errors.
 - v1.0.3: case pages end with a neutral "Método y cifras" / "Method and figures" link to the methodology instead of the redesign sales call to action (portfolio manager decision: the portfolio positions Miguel as an AI Engineer, not a web redesign seller); CHANGELOG reformatted by prettier.
+- v1.0.4: restored the case-page call to action ("¿Quiere ver su web así antes de pagar?" / "Want to see your website like this before paying?", `MC001_URL`); correction of the v1.0.3 decision: Miguel confirmed web redesign is one of his services and a future client line.

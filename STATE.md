@@ -1,6 +1,6 @@
 # Antes y después — state
 
-Last update: 2026-11-22 (v1.0.3: case pages close with a neutral link to the methodology; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository kept private)
+Last update: 2026-11-22 (v1.0.4: case pages close with the restored redesign call to action; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository kept private)
 Phase: F6 — Released v1.0.0; only owner tasks remain
 
 ## Waiting on Miguel

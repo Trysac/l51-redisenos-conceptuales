@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4] - 2026-11-22
+
+### Changed
+
+- Restored the case-page call to action (web redesign is one of the author's services):
+  "¿Quiere ver su web así antes de pagar?" / "Want to see your website like this before
+  paying?", linking to `MC001_URL`, replaces the "Método y cifras" / "Method and figures" close.
+
 ## [1.0.3] — 2026-11-22
 
 ### Changed
