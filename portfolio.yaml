@@ -12,7 +12,7 @@ role: Architect, designer and sole engineer
 stack: [astro, typescript, playwright, lighthouse, axe-core, zod, sharp, cloudflare-pages]
 links:
   repo: https://github.com/Trysac/l51-redisenos-conceptuales
-  demo: null # set after the first deploy (docs/handoff/miguel-checklist.md)
+  demo: https://redisenos-conceptuales.josemiguelgomez.dev
   video: null # stays null until program phase F7 produces the video
   caseStudy: hub
 problem: >-

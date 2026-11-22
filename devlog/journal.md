@@ -28,3 +28,7 @@
   Report: [ux-audit-2026-11-21.md](../docs/reviews/ux-audit-2026-11-21.md).
 - Slip: a full-page capture made the lazy-loaded desktop slider look empty. Checking it scrolled
   into view showed it works, and the audit script now scrolls before capturing.
+
+## 2026-11-22
+
+- v1.0.2: showcase (`SITE_URL=https://redisenos-conceptuales.josemiguelgomez.dev pnpm build`, check:dist ok, 84 pages) deployed to Cloudflare Pages at https://redisenos-conceptuales.josemiguelgomez.dev; checked HTTP 200 on the domain, the home page and the case 3 after site render, no console errors.
