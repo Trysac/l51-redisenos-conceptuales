@@ -1,6 +1,6 @@
 # Antes y después — state
 
-Last update: 2026-11-22 (v1.0.4: case pages close with the restored redesign call to action; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository kept private)
+Last update: 2026-11-22 (v1.0.5: showcase CSP allows Cloudflare Web Analytics, case 3 after still on the L55 CSP; v1.0.4: case pages close with the restored redesign call to action; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository kept private)
 Phase: F6 — Released v1.0.0; only owner tasks remain
 
 ## Waiting on Miguel

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.5] - 2026-11-22
+
+### Fixed
+
+- The showcase CSP (`apps/site/astro.config.ts`, the home, case and method pages and the after sites of cases 1 and 2)
+  allows Cloudflare Web Analytics, the cookieless beacon that Cloudflare Pages injects into every page: `script-src`
+  adds `https://static.cloudflareinsights.com` and `connect-src` adds `https://cloudflareinsights.com`. Nothing else
+  is loosened; `scripts/check-dist.ts` pins both hosts. Case 3 after keeps the CSP of the pinned L55 template, so the
+  beacon stays blocked there until L55 allows it.
+
 ## [1.0.4] - 2026-11-22
 
 ### Changed
