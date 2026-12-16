@@ -58,6 +58,17 @@ corepack pnpm e2e          # Playwright + axe
 
 Ports (127.0.0.1): 25100 dev · 25101 manual preview · 25102 audits · 25103 e2e.
 
+## How to verify
+
+```sh
+corepack pnpm install --frozen-lockfile
+make ci   # format, lint, types, unit tests, build of all sites, manifest, dead code, gitleaks, dependency audit, fast evals
+```
+
+Where `corepack pnpm` is unavailable, run `make ci PNPM=pnpm` (the build script honours `PNPM`). The `manifest` step needs Python with
+`pyyaml`, `jsonschema` and `referencing`. Result on 2026-12-16 (Windows, main PC): `make ci` exit 0, 7/7 fast evals, 12/12 seeded defects
+detected on both devices. The Linux run, the Playwright e2e and the full re-measurement (`audit:all`) are not part of this gate.
+
 ## Quality gates (sheet §7)
 
 - Every "after" site must beat its "before" on LCP by at least 50 %, on weight by at least 60 %, with

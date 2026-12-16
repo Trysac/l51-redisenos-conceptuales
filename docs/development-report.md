@@ -14,11 +14,11 @@ subscription).
 | Tokens: cache creation / cache read | 1,171,532 / 119,715,648 |
 | Cost (API-equivalent) | USD 38.32 |
 | Errors and rework logged | 10 (mean time to fix 3.7 min; 0 recurrences) |
-| Local validation runs | 22 (18 `ci`, 2 `e2e`, 2 `eval`, 0 `load`) |
-| Runs that passed / passed after a passing run | 41 % / 27 % |
+| Local validation runs | 39 (30 `ci`, 5 `e2e`, 3 `eval`, 1 `load`) |
+| Runs that passed / passed after a passing run | 49 % / 38 % |
 | Tests at the end | 127 unit (100 % lines), 63 e2e |
 | ADRs | 6 (4 marked `revisable-por-miguel`) |
-| `needs-miguel` open | 4 |
+| `needs-miguel` open | 3 |
 
 ## By phase
 
@@ -64,7 +64,7 @@ subscription).
 
 ![Local validation runs](img/ci-runs.svg)
 
-Failed steps: lint ×5, tokens ×1, types ×1, unit ×1, dist ×1, deadcode ×1, format ×1, contracts ×1, figures ×1.
+Failed steps: lint ×5, tokens ×1, types ×1, unit ×1, dist ×1, deadcode ×1, format ×3, contracts ×1, figures ×1, manifest ×3, build ×1, audit ×1.
 
 ## Sessions
 
@@ -74,7 +74,6 @@ Failed steps: lint ×5, tokens ×1, types ×1, unit ×1, dist ×1, deadcode ×1,
 
 ## Waiting on Miguel
 
-- Cloudflare token + account ID and the portfolio domain, then make deploy (since 2026-11-21; ref odd/tasks/b6-release.md T5)
 - Screen-reader pass per case (since 2026-11-21; ref odd/tasks/b6-release.md T6)
 - Review texts, ADRs 0003-0006 and the business names (since 2026-11-21; ref odd/tasks/b6-release.md T7)
 - Confirm and switch the repository to public, after L55 (since 2026-11-21; ref odd/tasks/b6-release.md T8)

@@ -12,6 +12,7 @@ const L55_TAG = 'v1.0.2';
 /** Tags can move; the build refuses any other commit (review S1). */
 const L55_COMMIT = 'fbdfc8babbeb731ffff990f3dd0d2c85839c7bfd';
 const L55_REPO = 'https://github.com/Trysac/l55-tienda-estatica-latam.git';
+const PNPM = process.env.PNPM ?? 'corepack pnpm';
 const root = process.cwd();
 const clone = join(root, '.cache', 'l55');
 const out = join(root, 'dist', 'demos', 'cafe', 'despues');
@@ -68,7 +69,7 @@ if (head() !== L55_COMMIT) {
   if (head() !== L55_COMMIT)
     throw new Error(`build-cafe: L55 ${L55_TAG} is ${head()}, expected ${L55_COMMIT}`);
 }
-if (!existsSync(join(clone, 'node_modules'))) run('corepack pnpm install --frozen-lockfile', clone);
+if (!existsSync(join(clone, 'node_modules'))) run(`${PNPM} install --frozen-lockfile`, clone);
 
 // The template resolves merchant photos from src/assets/catalog/ (L55 ADR, review A-F1).
 cpSync(images, join(clone, 'src', 'assets', 'catalog'), { recursive: true });
@@ -82,7 +83,7 @@ if (!existsSync(og))
 
 rmSync(out, { recursive: true, force: true });
 const site = process.env.SITE_URL ?? 'https://redisenos-conceptuales.example.com';
-run(`corepack pnpm exec astro build --outDir "${out}"`, clone, {
+run(`${PNPM} exec astro build --outDir "${out}"`, clone, {
   STORE_CONTENT_DIR: resolve(root, 'apps', 'after-cafe', 'content'),
   STORE_DEMO: 'sumaq',
   STORE_BASE: '/demos/cafe/despues/',

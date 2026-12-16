@@ -32,3 +32,10 @@
 {"schema":"devlog.v1","type":"ci","at":"2026-11-22T03:06:29-05:00","branch":"main","sha":"9e82797","target":"e2e","conclusion":"success","minutes":0.7,"failed_step":null,"tests_total":46,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-22T03:19:57-05:00","branch":"main","sha":"fb8589f","target":"e2e","conclusion":"success","minutes":0.68,"failed_step":null,"tests_total":46,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-22T04:22:33-05:00","branch":"main","sha":"5c440fe","target":"ci","conclusion":"failure","minutes":0.43,"failed_step":"manifest","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T12:55:10-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"failure","minutes":0,"failed_step":"format","tests_total":null,"tests_failed":null}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T12:58:05-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"failure","minutes":2.2,"failed_step":"build","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:00:14-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"failure","minutes":2.01,"failed_step":"manifest","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:01:51-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"failure","minutes":1.35,"failed_step":"audit","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:04:45-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"success","minutes":1.03,"failed_step":null,"tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:13:23-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"failure","minutes":0.05,"failed_step":"format","tests_total":127,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-12-16T13:14:27-05:00","branch":"main","sha":"de862ef","target":"ci","conclusion":"success","minutes":0.88,"failed_step":null,"tests_total":127,"tests_failed":0}

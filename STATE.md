@@ -1,6 +1,16 @@
 # Antes y después — state
 
-Last update: 2026-11-22 (v1.0.5: showcase CSP allows Cloudflare Web Analytics, case 3 after still on the L55 CSP; v1.0.4: case pages close with the restored redesign call to action; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository kept private)
+## Estado: CERRADO EN CÓDIGO (2026-12-16)
+
+## Falta (Miguel)
+- [ ] Lectura con screen reader por caso — `odd/tasks/b6-release.md` T6 — solo Miguel
+- [ ] Revisar textos, ADR 0003-0006 y nombres de negocio — `odd/tasks/b6-release.md` T7 — decisiones de Miguel
+- [ ] Visibilidad: el repo es PÚBLICO en GitHub y `portfolio.yaml` dice `public`; cambiarla es decisión de Miguel (tras L55) — T8
+- [ ] Cloudflare: despliegue y dominio del escaparate — `docs/deploy.md`
+- [ ] CI Linux — ejecutar `make ci` en Linux — este PC no tiene WSL con Ubuntu
+- [ ] trivy — no está instalado en este PC
+
+Last update: 2026-11-22 (v1.0.5: showcase CSP allows Cloudflare Web Analytics, case 3 after still on the L55 CSP; v1.0.4: case pages close with the restored redesign call to action; showcase live at https://redisenos-conceptuales.josemiguelgomez.dev; repository PUBLIC)
 Phase: F6 — Released v1.0.0; only owner tasks remain
 
 ## Waiting on Miguel

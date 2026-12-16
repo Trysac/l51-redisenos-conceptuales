@@ -6,7 +6,7 @@ SHELL := /bin/sh
 PNPM ?= corepack pnpm
 export COREPACK_ENABLE_DOWNLOAD_PROMPT = 0
 
-.PHONY: help setup install dev build audit ci e2e eval load lighthouse doctor deploy report release
+.PHONY: help setup install dev build audit ci e2e eval lighthouse doctor deploy report release
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z_ -]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -36,7 +36,7 @@ e2e: ## Playwright e2e + axe (E2E_ENGINES=all adds Firefox and WebKit)
 eval: ## Re-audit everything, check the improvement gate, write evidence/
 	$(PNPM) eval
 
-load lighthouse: ## Re-audit the after sites into .cache/audits-load/ (committed audits untouched)
+lighthouse: ## Re-audit the after sites into .cache/audits-load/ (committed audits untouched)
 	$(PNPM) lighthouse
 
 doctor: ## Explain what is missing (toolchain, browsers, deploy settings)
