@@ -4,7 +4,7 @@
 > bilingual "after" site, measured by the same reproducible audit (Lighthouse + axe + Playwright).
 > Every number on the pages is read from the audit JSON.
 
-[Leer en español](README.es.md) · [License: MIT](LICENSE) · Demo: pending deploy ([docs/deploy.md](docs/deploy.md))
+[Leer en español](README.es.md) · [License: MIT](LICENSE) · [Live demo](https://redisenos-conceptuales.josemiguelgomez.dev)
 
 <p><img src="docs/img/preview.png" alt="Showcase home: three redesigns with measured results and a before/after pair for each case" width="100%"></p>
 <p><img src="docs/img/screenshots/case-trekking-desktop-dark.png" alt="Trekking case page in dark theme with phone and desktop before/after sliders" width="49%"> <img src="docs/img/screenshots/trekking-after-desktop.png" alt="The trekking agency's site after the redesign" width="49%"></p>

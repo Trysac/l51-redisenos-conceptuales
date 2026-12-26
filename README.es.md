@@ -4,7 +4,7 @@
 > «después» accesible y bilingüe, medidos con la misma auditoría reproducible (Lighthouse + axe +
 > Playwright). Cada número de las páginas se lee del JSON de la auditoría.
 
-[Read in English](README.md) · [Licencia: MIT](LICENSE) · Demo: pendiente de despliegue
+[Read in English](README.md) · [Licencia: MIT](LICENSE) · [Demo](https://redisenos-conceptuales.josemiguelgomez.dev)
 
 <p><img src="docs/img/preview.png" alt="Inicio de la vitrina: tres rediseños con resultados medidos y un par antes/después por caso" width="100%"></p>
 <p><img src="docs/img/screenshots/case-trekking-desktop-dark.png" alt="Página del caso trekking en tema oscuro con los comparadores antes/después de teléfono y escritorio" width="49%"> <img src="docs/img/screenshots/trekking-after-desktop.png" alt="El sitio de la agencia de trekking después del rediseño" width="49%"></p>
